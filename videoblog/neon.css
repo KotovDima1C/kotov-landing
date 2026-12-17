@@ -1,0 +1,42 @@
+body{--ice:#52ffe3;--orchid:#c593ff;--base:#090911;--panel:#12121f;background:radial-gradient(ellipse 65% 480px at 72% 160px,#54229542,transparent),radial-gradient(ellipse 42% 480px at 14% 355px,#14eed615,transparent),var(--base);width:min(1260px,92%)}
+header{border-bottom-color:#ac9bff2b}header a:last-child,.caption a{border:1px solid #5df8e280;color:var(--ice);padding:8px 17px;border-radius:30px;font-weight:550;line-height:1.25}
+header a:last-child:hover,.caption a:hover{background:#2cfed818;text-decoration:none}
+.title{margin:27px 0 32px}.title span{color:var(--orchid);font-size:13px;letter-spacing:.15em}.title span:before{display:inline-block;content:'';width:8px;height:8px;border-radius:50%;background:var(--orchid);box-shadow:0 0 12px #bd75ff;margin:0 10px 1px 0}
+h1{font:800 clamp(32px,5.55vw,78px)/1.18 Unbounded,sans-serif;letter-spacing:-.05em}
+h1 i{color:#081e26;font-weight:650;letter-spacing:.005em;-webkit-text-stroke:1.7px var(--ice);text-shadow:0 0 18px #29f2d04a,0 0 56px #05c4fa42}
+#stage{box-shadow:0 0 0 1px #62efec77,0 0 22px #22ecdd14,0 10px 55px #6515dc1a}
+aside,section{background:linear-gradient(120deg,#171528,#10101c);border-color:#bf89ff5c}
+aside .cap{border-bottom:1px solid #bb73ff4d}.cap h3{font-size:18px}
+.cap span{color:#cfb1ff;font-variant-numeric:tabular-nums}
+.current{background:#55ffe30d;border-left-color:var(--ice)}.current img{border:1px solid #70fbe978}
+small,#chapters time,#chapters [aria-current],#chapters [aria-current] time{color:var(--ice)}
+#chapters [aria-current]{background:#52ffe311;box-shadow:inset 3px 0 var(--ice)}
+#chapters{scrollbar-color:#835aba #151424}
+#play{background:var(--ice);box-shadow:0 0 40px #00ffcd66}
+article h3{color:#dfc3ff}li{color:#8c899e}li b{background:#ffffff08}#position{color:var(--ice)}
+@media(max-width:700px){.title{margin:20px 0 24px}.title span{font-size:11px}h1{font-size:clamp(29px,9vw,55px)}h1 i{display:block;-webkit-text-stroke:1.2px var(--ice)}header a:last-child,.caption a{font-size:13px;padding:8px 12px}header a:first-child{gap:6px;font-size:15px}.caption{gap:12px}}
+body{isolation:isolate}
+#aura{position:fixed;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
+#aura:before,#aura:after{content:"";position:absolute;inset:0}
+#aura:before{background:linear-gradient(#64fbe314 1px,transparent 1px),linear-gradient(90deg,#64fbe314 1px,transparent 1px);background-size:63px 63px;mask-image:linear-gradient(115deg,#000,transparent 46%,#000)}
+#aura:after{background:linear-gradient(134deg,transparent 68%,#ad75ff34 68%,transparent calc(68% + 2px)),linear-gradient(134deg,transparent 69%,#ad75ff26 69%,transparent calc(69% + 1px)),linear-gradient(46deg,transparent 27%,#42ffe833 27%,transparent calc(27% + 1px))}
+#aura canvas{position:absolute;inset:0;width:100%;height:100%;mask-image:linear-gradient(180deg,#0004 0%,#000b 18%,#000 42%,#0008 100%)}
+#aura.still canvas{display:none}
+.utilities{display:flex;gap:15px;align-items:center}
+#motion{display:flex;align-items:center;gap:8px;padding:8px 14px;font-weight:500;font-size:14px;line-height:1.35;color:#e2d2ff;background:#171127;border:1px solid #b08bf35c;border-radius:99px}
+#motion[hidden]{display:none}
+#motion svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+#motion:hover,#motion:focus-visible{border-color:#b481ff}
+#motion[aria-pressed=false]{background:#0c0d18;color:#b1b3c7}
+#motion[aria-pressed=true] svg{color:#deafff;filter:drop-shadow(0 0 4px #aa75ff88)}
+article{background:linear-gradient(to right,#090911ed,#090911ca 90%,transparent);padding:14px 0;text-shadow:0 1px 3px #090911}
+@media(max-width:650px){
+ header{gap:8px}.utilities{gap:8px}#motion{padding:8px}#motion span{font-size:0}
+ #motion{gap:0}#motion svg{width:20px;height:20px}
+ #motion[aria-pressed=false] svg{opacity:.55}
+ header .utilities a:last-child{padding-inline:10px}
+}
+@media(min-width:380px) and (max-width:650px){
+ #motion span:after{content:'Анимация';font-size:12px;margin-left:6px}
+}
+#motion[aria-pressed=false] svg{background:linear-gradient(45deg,transparent 45%,currentColor 47% 53%,transparent 55%)}

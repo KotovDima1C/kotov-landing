@@ -1,0 +1,166 @@
+#kc {
+  --kc-ink:#241e35;
+  --kc-paper:#fffbef;
+  --kc-soft:#f3edda;
+  --kc-accent:#5834a3;
+  --kc-line:#c6bcd4;
+  --kc-round:25px;
+  --kc-gap:0px;
+  color:var(--kc-ink);
+  padding:0 0 var(--kc-gap);
+  font:400 15px/1.45 'Golos Text',sans-serif;
+  text-align:left;
+  letter-spacing:normal;
+}
+#kc.kc-article {
+  --kc-ink:#281e18;
+  --kc-paper:#fbf8f1;
+  --kc-soft:#ede5d9;
+  --kc-accent:#982919;
+  --kc-line:#b4a999;
+  --kc-round:3px;
+}
+#kc.kc-speaker {
+  --kc-ink:#162d50;
+  --kc-paper:#f9fcff;
+  --kc-soft:#e1efff;
+  --kc-accent:#1356ad;
+  --kc-line:#a5bdd9;
+}
+#kc.kc-naparnik {
+  --kc-ink:#eeeefa;
+  --kc-paper:#151524;
+  --kc-soft:#25273c;
+  --kc-accent:#65ffe6;
+  --kc-line:#625884;
+  --kc-round:14px;
+}
+#kc * {box-sizing:border-box}
+#kc button,#kc a {
+  position:static;
+  height:auto;
+  width:auto;
+  margin:0;
+  padding:0;
+  background:none;
+  border:none;
+  color:var(--kc-accent);
+  cursor:pointer;
+  font:inherit;
+  font-weight:550;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+#kc :focus-visible {outline:3px solid var(--kc-accent);outline-offset:3px}
+#kc .kc-settings {
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px 16px;
+  flex-wrap:wrap;
+  padding:16px 0 28px;
+  font-size:14px;
+}
+#kc .kc-state {font-size:13px;opacity:.8}
+#kc .kc-notice {
+  position:fixed;
+  z-index:50;
+  inset:auto 0 0;
+  background:var(--kc-paper);
+  border-top:1px solid var(--kc-line);
+  box-shadow:0 -8px 32px #10183810;
+  padding-bottom:env(safe-area-inset-bottom);
+  max-height:48dvh;
+  overflow:auto;
+}
+#kc .kc-inside {
+  width:min(1120px,92%);
+  padding:16px 0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px 28px;
+  margin:auto;
+}
+#kc .kc-copy {flex:1}
+#kc .kc-copy strong {font-size:16px;font-weight:650}
+#kc .kc-copy p {font-size:14px;line-height:1.45;margin:3px 0 0}
+#kc .kc-details {white-space:nowrap}
+#kc .kc-actions {display:flex;gap:10px;flex-wrap:wrap}
+#kc .kc-actions button {
+  font-size:14px;
+  line-height:1.25;
+  border:1px solid var(--kc-line);
+  padding:12px 16px;
+  text-align:center;
+  border-radius:var(--kc-round);
+  color:var(--kc-ink);
+  text-decoration:none;
+}
+#kc .kc-actions button:hover,#kc .kc-actions button[aria-pressed=true] {
+  border-color:var(--kc-accent);
+  color:var(--kc-accent);
+  background:var(--kc-soft);
+}
+#kc .kc-dialog {
+  position:fixed;
+  margin:auto;
+  padding:0 24px;
+  width:min(94vw,580px);
+  max-height:88vh;
+  max-height:88dvh;
+  overflow:auto;
+  overscroll-behavior:contain;
+  color:var(--kc-ink);
+  background:var(--kc-paper);
+  border-radius:var(--kc-round);
+  border:1px solid var(--kc-line);
+  box-shadow:0 20px 70px #090d2850;
+  font:inherit;
+}
+#kc .kc-dialog::backdrop {background:#07081ac2;backdrop-filter:blur(4px)}
+#kc .kc-top,#kc .kc-dialog .kc-actions {
+  position:sticky;
+  z-index:1;
+  background:var(--kc-paper);
+  display:flex;
+  align-items:center;
+  gap:10px;
+  justify-content:space-between;
+  padding:14px 0;
+}
+#kc .kc-top {top:0;font-size:20px}
+#kc .kc-dialog .kc-actions {bottom:0;border-top:1px solid var(--kc-line);margin-top:18px}
+#kc .kc-dialog .kc-actions button {flex:1}
+#kc .kc-dialog .kc-close {
+  flex:none;
+  width:36px;
+  height:36px;
+  background:var(--kc-soft);
+  color:var(--kc-ink);
+  border-radius:50%;
+  text-decoration:none;
+  font:24px/1 Arial;
+}
+#kc .kc-dialog h4 {font-size:17px;margin:17px 0 6px}
+#kc .kc-dialog p {margin:8px 0;font-size:15px}
+#kc .kc-dialog .kc-current {color:var(--kc-accent);margin-top:0;font-size:14px}
+#kc .kc-links {display:flex;flex-wrap:wrap;gap:8px 18px}
+@media(max-width:930px) {
+  #kc .kc-inside {display:block;padding:12px 0}
+  #kc .kc-actions {margin-top:10px}
+  #kc .kc-actions button {flex:1}
+}
+@media(max-width:540px) {
+  #kc .kc-dialog {padding:0 15px}
+  #kc .kc-copy strong {font-size:14px}
+  #kc .kc-copy p {font-size:13px}
+  #kc .kc-dialog p {font-size:14px}
+  #kc .kc-actions {gap:8px}
+  #kc .kc-actions button {font-size:13px;padding:10px 6px;min-height:44px}
+  #kc .kc-settings {gap:5px 10px}
+}
+@media(max-height:450px) {
+  #kc .kc-dialog .kc-actions,#kc .kc-top {position:static}
+}

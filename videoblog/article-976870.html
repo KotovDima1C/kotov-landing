@@ -1,0 +1,135 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="https://article.kotov.top/article-976870.html"><meta name="description" content="В документе ставка НДС 20% - на чеке печатается ставка НДС 0%."><meta property="og:title" content="Журнал Котова · [Исправление] Ставка НДС 20% не печатается в чеке (Комплексная автоматизация 1.1, УПП 1.3) · Дмитрий Котов"><meta property="og:url" content="https://article.kotov.top/article-976870.html"><meta property="og:type" content="article"><meta property="og:image" content="https://article.kotov.top/img/press/976870.webp"><meta name="referrer" content="no-referrer"><title>Журнал Котова · [Исправление] Ставка НДС 20% не печатается в чеке (Комплексная автоматизация 1.1, УПП 1.3) · Дмитрий Котов</title><link rel="icon" href="img/favicon.svg"><link rel="stylesheet" href="shared/fonts.css"><link rel="stylesheet" href="shared/consent.css"><script defer src="shared/counters.js"></script><script defer src="shared/consent.js" data-site="article"></script><link rel="stylesheet" href="reader.css"><link rel="stylesheet" href="journal.css"><script defer src="reader.js"></script>
+<header><a class="home" href="https://kotov.top/"><img src="img/favicon.svg" width="36" height="36" alt="">kotov.top</a><nav><a href="https://article.kotov.top/">Журнал Котова</a><a href="https://infostart.ru/profile/564942/objects/" target="_blank" rel="noopener">Инфостарт ↗</a><a href="https://github.com/KotovDima1C" target="_blank" rel="noopener">GitHub ↗</a></nav></header>
+<main><article><div class="meta">Дмитрий Котов　 /　 <a href="https://infostart.ru/1c/articles/976870/" target="_blank" rel="noopener">Оригинал на Инфостарте ↗</a></div><h1>[Исправление] Ставка НДС 20% не печатается в чеке (Комплексная автоматизация 1.1, УПП 1.3)</h1><p class="lead">В документе ставка НДС 20% - на чеке печатается ставка НДС 0%.</p><div class="gallery"><a href="img/976870/d2bc4cf7eb24ce40.jpg" target="_blank" rel="noopener"><img loading="lazy" src="img/976870/d2bc4cf7eb24ce40.jpg" alt="Иллюстрация 1"></a></div><div id="text"><div>
+<p><span><span><span><span><span>Добрый день, Коллеги!</span></span></span></span></span></p>
+<div>
+<h2><span><span><span><span style="color:#632423"><span><span><span>Конфигурация: </span></span></span></span></span></span></span></h2>
+</div>
+<p><span><span><span><span><span>Комплексная автоматизация 1.1.109.1 (так же 1.1.110.1) – выявлена проблема.</span></span></span></span></span></p>
+<p><span><span><span><span><span>Управление производственным предприятием 1.3.115.1 – такой же код содержит.</span></span></span></span></span></p>
+<div>
+<h2><span><span><span><span style="color:#632423"><span><span><span>Проблема: </span></span></span></span></span></span></span></h2>
+</div>
+<p><span><span><span><span><span>Печатаем чек со ставкой НДС 20% из приходного кассового ордера, чек печатается со ставкой НДС 0%.</span></span></span></span></span></p>
+<div>
+<h2><span><span><span><span style="color:#632423"><span><span><span>Анализ:</span></span></span></span></span></span></span></h2>
+</div>
+<p><span><span><span><span><span>В результате отладки на эмуляторе выявлено, что при получение ставки НДС для фискализации чека не обрабатывается сама ставка НДС 20% в функции "ПолучитьСтавкуНДСДляФискализацииЧека".</span></span></span></span></span></p>
+<details class="spoiler">
+<summary class="spoiler-title">
+<div class="spoiler-toggle show-icon"> </div>
+
+ Оригинальный код</summary>
+<div class="spoiler-content">
+<pre>
+
+<code class="language-onec8">Функция ПолучитьСтавкуНДСДляФискализацииЧека(СтавкаНДС, ПорядокНалогообложения = "") Экспорт
+
+	
+
+	Если СтавкаНДС = ПредопределенноеЗначение("Перечисление.СтавкиНДС.БезНДС") 
+
+		ИЛИ СтавкаНДС = ПредопределенноеЗначение("Перечисление.СтавкиНДС.ПустаяСсылка")
+
+		ИЛИ ВРег(ПорядокНалогообложения) = "ЕНВД" Тогда
+
+		Результат = "";
+
+	ИначеЕсли СтавкаНДС = ПредопределенноеЗначение("Перечисление.СтавкиНДС.НДС10") Тогда
+
+		Результат = 10;
+
+	ИначеЕсли СтавкаНДС = ПредопределенноеЗначение("Перечисление.СтавкиНДС.НДС18") Тогда
+
+		Результат = 18;
+
+	ИначеЕсли СтавкаНДС = ПредопределенноеЗначение("Перечисление.СтавкиНДС.НДС10_110") Тогда
+
+		Результат = 110;
+
+	ИначеЕсли СтавкаНДС = ПредопределенноеЗначение("Перечисление.СтавкиНДС.НДС18_118") Тогда
+
+		Результат = 118;
+
+	КонецЕсли;
+
+		
+
+	Возврат Результат;
+
+	
+
+КонецФункции
+
+</code></pre>
+<p> </p>
+</div>
+</details>
+<div>
+<h2><span><span><span><span style="color:#632423"><span><span><span>Исправление:</span></span></span></span></span></span></span></h2>
+</div>
+<details class="spoiler">
+<summary class="spoiler-title">
+<div class="spoiler-toggle hide-icon"> </div>
+
+ Исправление кода общего модуля "МенеджерОборудованияКлиентСервер"</summary>
+<div class="spoiler-content">
+<pre>
+
+<code class="language-onec8">Функция ПолучитьСтавкуНДСДляФискализацииЧека(СтавкаНДС, ПорядокНалогообложения = "") Экспорт
+
+	
+
+	Если СтавкаНДС = ПредопределенноеЗначение("Перечисление.СтавкиНДС.БезНДС") 
+
+		ИЛИ СтавкаНДС = ПредопределенноеЗначение("Перечисление.СтавкиНДС.ПустаяСсылка")
+
+		ИЛИ ВРег(ПорядокНалогообложения) = "ЕНВД" Тогда
+
+		Результат = "";
+
+	ИначеЕсли СтавкаНДС = ПредопределенноеЗначение("Перечисление.СтавкиНДС.НДС10") Тогда
+
+		Результат = 10;
+
+	ИначеЕсли СтавкаНДС = ПредопределенноеЗначение("Перечисление.СтавкиНДС.НДС18") Тогда
+
+		Результат = 18;
+
+	ИначеЕсли СтавкаНДС = ПредопределенноеЗначение("Перечисление.СтавкиНДС.НДС10_110") Тогда
+
+		Результат = 110;
+
+	ИначеЕсли СтавкаНДС = ПредопределенноеЗначение("Перечисление.СтавкиНДС.НДС18_118") Тогда
+
+		Результат = 118;
+
+	//(Н) Котов Д.В. 09.01.2019 
+
+	ИначеЕсли СтавкаНДС = ПредопределенноеЗначение("Перечисление.СтавкиНДС.НДС20") Тогда
+
+		Результат = 20;
+
+	ИначеЕсли СтавкаНДС = ПредопределенноеЗначение("Перечисление.СтавкиНДС.НДС20_120") Тогда
+
+		Результат = 120;
+
+	//(К) Котов Д.В. 09.01.2019 
+
+	КонецЕсли;
+
+		
+
+	Возврат Результат;
+
+	
+
+КонецФункции
+
+</code></pre>
+<p> </p>
+</div>
+</details>
+<p> </p>
+<p><span><span><span><span><span>Всем удачного кодинга!</span></span></span></span></span></p>
+</div></div><footer><a href="https://article.kotov.top/">← Все статьи</a><a href="https://infostart.ru/1c/articles/976870/" target="_blank" rel="noopener">Оригинал на Инфостарте ↗</a></footer></article></main><dialog><button aria-label="Закрыть">×</button><img alt=""></dialog><script src="home-link.js"></script></html>

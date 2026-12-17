@@ -1,0 +1,54 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="https://article.kotov.top/article-829994.html"><meta name="description" content="Публикация-шпаргалка. Если у вас возникала необходимость в размещение нескольких серверов 1С разных версий на одном сервере (компьютере)."><meta property="og:title" content="Журнал Котова · [Шпаргалка] Несколько версий сервера 1С на одном сервере (компьютер) · Дмитрий Котов"><meta property="og:url" content="https://article.kotov.top/article-829994.html"><meta property="og:type" content="article"><meta property="og:image" content="https://article.kotov.top/img/press/829994.webp"><meta name="referrer" content="no-referrer"><title>Журнал Котова · [Шпаргалка] Несколько версий сервера 1С на одном сервере (компьютер) · Дмитрий Котов</title><link rel="icon" href="img/favicon.svg"><link rel="stylesheet" href="shared/fonts.css"><link rel="stylesheet" href="shared/consent.css"><script defer src="shared/counters.js"></script><script defer src="shared/consent.js" data-site="article"></script><link rel="stylesheet" href="reader.css"><link rel="stylesheet" href="journal.css"><script defer src="reader.js"></script>
+<header><a class="home" href="https://kotov.top/"><img src="img/favicon.svg" width="36" height="36" alt="">kotov.top</a><nav><a href="https://article.kotov.top/">Журнал Котова</a><a href="https://infostart.ru/profile/564942/objects/" target="_blank" rel="noopener">Инфостарт ↗</a><a href="https://github.com/KotovDima1C" target="_blank" rel="noopener">GitHub ↗</a></nav></header>
+<main><article><div class="meta">Дмитрий Котов　 /　 <a href="https://infostart.ru/1c/articles/829994/" target="_blank" rel="noopener">Оригинал на Инфостарте ↗</a></div><h1>[Шпаргалка] Несколько версий сервера 1С на одном сервере (компьютер)</h1><p class="lead">Публикация-шпаргалка. Если у вас возникала необходимость в размещение нескольких серверов 1С разных версий на одном сервере (компьютере).</p><div class="gallery"><a href="img/829994/184272be15eeb45c.jpg" target="_blank" rel="noopener"><img loading="lazy" src="img/829994/184272be15eeb45c.jpg" alt="Иллюстрация 1"></a><a href="img/829994/807dab72af77753a.jpg" target="_blank" rel="noopener"><img loading="lazy" src="img/829994/807dab72af77753a.jpg" alt="Иллюстрация 2"></a><a href="img/829994/3e591081a79c5fab.jpg" target="_blank" rel="noopener"><img loading="lazy" src="img/829994/3e591081a79c5fab.jpg" alt="Иллюстрация 3"></a><a href="img/829994/b24b121e289466b1.jpg" target="_blank" rel="noopener"><img loading="lazy" src="img/829994/b24b121e289466b1.jpg" alt="Иллюстрация 4"></a><a href="img/829994/fde5b49ca99d640a.jpg" target="_blank" rel="noopener"><img loading="lazy" src="img/829994/fde5b49ca99d640a.jpg" alt="Иллюстрация 5"></a><a href="img/829994/f98a6d33c871eaed.jpg" target="_blank" rel="noopener"><img loading="lazy" src="img/829994/f98a6d33c871eaed.jpg" alt="Иллюстрация 6"></a><a href="img/829994/d1df90ad2455db7b.jpg" target="_blank" rel="noopener"><img loading="lazy" src="img/829994/d1df90ad2455db7b.jpg" alt="Иллюстрация 7"></a><a href="img/829994/55d9c2bb9f5e1fe8.jpg" target="_blank" rel="noopener"><img loading="lazy" src="img/829994/55d9c2bb9f5e1fe8.jpg" alt="Иллюстрация 8"></a></div><div id="text"><div>
+<p> </p>
+<div>
+<p class="MsoTitle" style="text-align:center"><span><span><span style="color:#632423"><span><span><strong style="color:#943634"><span style="color:#632423"><span><span>НЕСКОЛЬКО 1С-СЕРВЕРОВ</span></span></span></strong></span></span></span></span></span></p>
+<p class="MsoTitle" style="text-align:center"><span><span><span style="color:#632423"><span><span><strong style="color:#943634"><span style="color:#632423"><span><span>НА ОДИН СЕРВЕР</span></span></span></strong></span></span></span></span></span><strong style="color:rgb(148, 54, 52)"><span style="color:#632423"><span> (компьютер)</span></span></strong></p>
+</div>
+<p> </p>
+<p><em><span><span>Добрый день, представляю максимально простую шпаргалку, кратко о главном.</span></span></em></p>
+<div>
+<h2 style="text-align:center"><span><span><span><span style="color:#632423"><span><span><span>1. Устанавливаем платформы 1С-сервера на Сервер</span></span></span></span></span></span></span></h2>
+</div>
+<p><span><span>Устанавливаем необходимые версии платформы с сервером 1С. На этом шаге важно <b>отключить</b> автоматическое создание службы сервера 1С!</span></span></p>
+<p><span><span><a href="img/829994/f98a6d33c871eaed.jpg" rel="noopener" target="_blank"><img alt="" loading="lazy" src="img/829994/f98a6d33c871eaed.jpg"/></a></span></span></p>
+<div>
+<h2 style="text-align:center"><span><span><span><span style="color:#632423"><span><span><span>2. Создаем службу сервера 1С – «ручками»</span></span></span></span></span></span></span></h2>
+</div>
+<p><span><span>Создаем службу сервера через утилиту - "Управление службами сервера 1С"* или обработку к примеру  <a href="https://infostart.ru/public/15126/" rel="noopener noreferrer" style="color:blue;text-decoration:underline" target="_blank">"Инструментами разработчика"</a> настроить службу. На этом шаге важно указать раздельный каталог кластера для каждой службы и свой порт (ниже скриншот кликабельный). Необходимые службы стартуем.</span></span></p>
+<p><a href="img/829994/3e591081a79c5fab.jpg" rel="noopener noreferrer" target="_blank"><img alt="" loading="lazy" src="img/829994/3e591081a79c5fab.jpg"/></a></p>
+<div>
+<h2 style="text-align:center"><span><span><span><span style="color:#632423"><span><span><span>3. Организуем раздельный доступ к консоли администратора сервера 1С</span></span></span></span></span></span></span></h2>
+</div>
+<p><span><span>Организовываем раздельный доступ к консоли администрирования сервера 1С. Для каждой версии платформы файлу "RegMSC.cmd" (чаще расположенному "C:\Program Files (x86)\1cv8\8.3.5.1231\bin\RegMSC.cmd") создаем ярлык на рабочий стол. Внутри каждого файла меняет текст, в моём случае так:</span></span></p>
+<p><span><span>regsvr32 "C:\Program Files (x86)\1cv8\8.3.5.1231\bin\radmin.dll" /s<br/>
+
+start mmc "C:\Program Files (x86)\1cv8\common\1CV8 Servers.msc"</span></span></p>
+<p><a href="img/829994/807dab72af77753a.jpg" rel="noopener" target="_blank"><img alt="" loading="lazy" src="img/829994/807dab72af77753a.jpg"/></a></p>
+<div>
+<h2 style="text-align:center"><span><span><span><span style="color:#632423"><span><span><span><strong style="color:#943634"><span>4. Настройка НОВОГО сервера 1с и Подключение к нему</span></strong></span></span></span></span></span></span></span></h2>
+</div>
+<div>
+<h4 style="text-align:center"> </h4>
+<h4 style="text-align:center"><span><span><span><span style="color:#622423"><span><span><span>4.1 Создаем новый центральный сервер</span></span></span></span></span></span></span></h4>
+</div>
+<p><span><span><span>Новый сервер будет иметь такое же имя, но другой порт. Скриншот ниже.</span></span></span></p>
+<p><a href="img/829994/55d9c2bb9f5e1fe8.jpg" rel="noopener" target="_blank"><img alt="" loading="lazy" src="img/829994/55d9c2bb9f5e1fe8.jpg"/></a></p>
+<div>
+<h4 style="text-align:center"><span><span><span><span style="color:#622423"><span><span><span>4.2 Подключаем базу</span></span></span></span></span></span></span></h4>
+</div>
+<p><span><span><span>При подключение базы важно указать порт и версию платформы. Скриншот ниже.</span></span></span></p>
+<p><span><span><span><a href="img/829994/fde5b49ca99d640a.jpg" rel="noopener" target="_blank"><img alt="" loading="lazy" src="img/829994/fde5b49ca99d640a.jpg"/></a></span></span></span></p>
+<div>
+<h2 style="text-align:center"><span><span><span><span style="color:#632423"><span><span><span>5. Про ошибку Соединения с сервером</span></span></span></span></span></span></span></h2>
+</div>
+<p><span><span><span>Ошибка соединения с сервером… Говорит о том, что вы кликнули не по тому серверу, который запустили, одновременно в консоли можно работать только с одной версией сервера платформы, для другой версии нужно запустить другой ранее вами созданный ярлык, предварительно закрыв данную консоль.</span></span></span></p>
+<p><span><span><span><a href="img/829994/d1df90ad2455db7b.jpg" rel="noopener" target="_blank"><img alt="" loading="lazy" src="img/829994/d1df90ad2455db7b.jpg"/></a></span></span></span></p>
+<p> </p>
+<p><em><span><span><strong style="color:#943634">На этом всё, удачного кодинга!</strong></span></span></em></p>
+<p> </p>
+<p><span><span><strong style="color:#943634"><i><span><span>PS</span></span><span><span>: Научил меня <a href="https://infostart.ru/profile/239832/" rel="noopener noreferrer" target="_blank">Михаил</a>… искал так же в гугле, но все статьи были без главного - простоты создание службы сервера 1С, по этому на оригинальной не претендую, претендую на легкоусвояемость!</span></span></i></strong></span></span></p>
+<p><span><span><strong style="color:#943634"><i><span><span>* Утилиту "Управление службами сервера 1С" не рискну размещать в  публикации. Разработчики утилиты - <a href="https://infostart.ru/redirect.php?url=aHR0cHM6Ly93d3cuYWxwLnJ1L25ld3MvbmV3c18xMDQ=" rel="noopener noreferrer" target="_blank">https://www.alp.ru/news/news_104</a> Её главный плюс - она работает не зависимо от платформы 1С, но как выше писал можно воспользоваться <a href="https://infostart.ru/redirect.php?url=aHR0cDovL2RldnRvb2wxYy51Y296LnJ1Lw==" rel="noopener noreferrer" target="_blank">"Инструментами разработчика"</a> или другими аналогичными средствами - <a href="https://infostart.ru/public/all/?st=t&amp;public-filter%5Bsearch%5D=%D3%EF%F0%E0%E2%EB%E5%ED%E8%E5+%F1%EB%F3%E6%E1%E0%EC%E8+%F1%E5%F0%E2%E5%F0%E0+1%D1" rel="noopener noreferrer" target="_blank">публикации "управление службами сервера 1С"</a> .</span></span></i></strong></span></span></p>
+<p> </p>
+</div></div><footer><a href="https://article.kotov.top/">← Все статьи</a><a href="https://infostart.ru/1c/articles/829994/" target="_blank" rel="noopener">Оригинал на Инфостарте ↗</a></footer></article></main><dialog><button aria-label="Закрыть">×</button><img alt=""></dialog><script src="home-link.js"></script></html>

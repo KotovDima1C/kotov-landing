@@ -1,0 +1,982 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="https://article.kotov.top/article-1112550.html"><meta name="description" content="Добавляем цифровые часы на форму, как бонус рассмотрим вариант и с аналоговыми."><meta property="og:title" content="Журнал Котова · [Механизм интерфейса] Часы · Дмитрий Котов"><meta property="og:url" content="https://article.kotov.top/article-1112550.html"><meta property="og:type" content="article"><meta property="og:image" content="https://article.kotov.top/img/press/1112550.webp"><meta name="referrer" content="no-referrer"><title>Журнал Котова · [Механизм интерфейса] Часы · Дмитрий Котов</title><link rel="icon" href="img/favicon.svg"><link rel="stylesheet" href="shared/fonts.css"><link rel="stylesheet" href="shared/consent.css"><script defer src="shared/counters.js"></script><script defer src="shared/consent.js" data-site="article"></script><link rel="stylesheet" href="reader.css"><link rel="stylesheet" href="journal.css"><script defer src="reader.js"></script>
+<header><a class="home" href="https://kotov.top/"><img src="img/favicon.svg" width="36" height="36" alt="">kotov.top</a><nav><a href="https://article.kotov.top/">Журнал Котова</a><a href="https://infostart.ru/profile/564942/objects/" target="_blank" rel="noopener">Инфостарт ↗</a><a href="https://github.com/KotovDima1C" target="_blank" rel="noopener">GitHub ↗</a></nav></header>
+<main><article><div class="meta">Дмитрий Котов　 /　 <a href="https://infostart.ru/1c/articles/1112550/" target="_blank" rel="noopener">Оригинал на Инфостарте ↗</a></div><h1>[Механизм интерфейса] Часы</h1><p class="lead">Добавляем цифровые часы на форму, как бонус рассмотрим вариант и с аналоговыми.</p><div class="gallery"><a href="img/1112550/76c68dd4d9dc6136.jpg" target="_blank" rel="noopener"><img loading="lazy" src="img/1112550/76c68dd4d9dc6136.jpg" alt="Иллюстрация 1"></a></div><div id="text"><div>
+<p><span><span><span>Добрый день, Коллеги!</span></span></span></p>
+<p> </p>
+<div>
+<p class="MsoTitle"><span><span><span style="color:#17365d"><span>Задача</span></span></span></span></p>
+</div>
+<p><span><span><span>Необходимо на терминал вывести в заголовок "цифровые часы".</span></span></span></p>
+<p> </p>
+<div>
+<p class="MsoTitle"><span><span><span style="color:#17365d"><span>Проблема</span></span></span></span></p>
+</div>
+<p><span><span><span>Для реализации использовал реквизит формы «Время» (состав даты – время) и обработчик ожидания, который раз в секунду обновлял время. Программный код ниже.</span></span></span></p>
+<pre>
+
+<code class="language-onec8">&amp;НаКлиенте
+
+
+
+Процедура ПриОткрытии(Отказ)        
+
+
+
+                Время = ТекущаяДата();
+
+
+
+                ПодключитьОбработчикОжидания("ОбновитьВремя", 1);   
+
+
+
+КонецПроцедуры
+
+
+
+
+
+
+
+&amp;НаКлиенте
+
+
+
+Процедура ОбновитьВремя()               
+
+
+
+                Время = ТекущаяДата();           
+
+
+
+КонецПроцедуры</code></pre>
+<p><span><span><span>Но так как на терминале используются поля для ввода данных, при попытке что-либо в них написать наблюдалось странное поведение – вводимые данные не сохранялись, и неожиданно обнулялась вводимая информация.</span></span></span></p>
+<p><a href="img/1112550/03166cd5bfbc7741.gif" rel="noopener noreferrer" target="_blank"><img alt="" loading="lazy" src="img/1112550/03166cd5bfbc7741.gif"/></a></p>
+<div>
+<p class="MsoTitle"> </p>
+<p class="MsoTitle"><span><span><span style="color:#17365d"><span>Решение</span></span></span></span></p>
+</div>
+<p><span><span><span>Причина была в обработчике ожидания. Решением проблемы является использование поля HTML и вывода времени в него. Демонстрация ниже.</span></span></span></p>
+<p><a href="img/1112550/7fc1485513f96e80.gif" rel="noopener noreferrer" target="_blank"><img alt="" loading="lazy" src="img/1112550/7fc1485513f96e80.gif"/></a></p>
+<div>
+<p class="MsoTitle"> </p>
+<p class="MsoTitle"><span><span><span style="color:#17365d"><span>Разработка</span></span></span></span></p>
+</div>
+<h2><span><span><span><span style="color:#4f81bd">Алгоритм вывода времени</span></span></span></span></h2>
+<p><span><span><span> <a href="img/1112550/7de450ab96fe5039.jpg" rel="noopener" target="_blank"><img alt="//infostart.ru/upload/iblock/c60/c60641c5caab5b8a59cccc4433dad40f.jpg" loading="lazy" src="img/1112550/7de450ab96fe5039.jpg"/></a>Создаем реквизит «ВремяХТМЛ» тип строка (0). <a href="img/1112550/0463e0474f61cb89.jpg" rel="noopener" target="_blank"><img alt="//infostart.ru/upload/iblock/c60/c60641c5caab5b8a59cccc4433dad40f.jpg" loading="lazy" src="img/1112550/0463e0474f61cb89.jpg"/></a>Переносим его на форму и настраиваем <a href="img/1112550/0ba00b79d8ec993d.jpg" rel="noopener" target="_blank"><img alt="//infostart.ru/upload/iblock/c60/c60641c5caab5b8a59cccc4433dad40f.jpg" loading="lazy" src="img/1112550/0ba00b79d8ec993d.jpg"/></a>. Необходимо указать вид, отключить заголовок и цвет рамочки для красоты сделать схожим с цветом формы, а вертикальную полосу прокрутки уберём позже.</span></span></span></p>
+<p><span><span><span><a href="img/1112550/39168c2e9727a75f.jpg" rel="noopener noreferrer" target="_blank"><img alt="" loading="lazy" src="img/1112550/39168c2e9727a75f.jpg"/></a></span></span></span></p>
+<p><span><span><span>Реквизит и элемент формы готовы <a href="img/1112550/932572c3302d71f4.jpg" rel="noopener" target="_blank"><img alt="//infostart.ru/upload/iblock/c60/c60641c5caab5b8a59cccc4433dad40f.jpg" loading="lazy" src="img/1112550/932572c3302d71f4.jpg"/></a>. Теперь необходим алгоритм. В интернете не сложно найти готовый javascript, останется только настроить css стили. </span></span></span></p>
+<p><span><span><span>Определяем при старте формы вызов функции по формированию времени:</span></span></span></p>
+<pre>
+
+<code class="language-onec8">&amp;НаКлиенте
+
+
+
+Процедура ПриОткрытии(Отказ)
+
+
+
+                УстановитьВремяХТМЛ();       
+
+
+
+КонецПроцедуры</code></pre>
+<p><span><span><span>Формируем html-код страницы (уже здесь и пропишем скрытие вертикальной полосы прокрутки):</span></span></span></p>
+<details class="spoiler">
+<summary class="spoiler-title">
+<div class="spoiler-toggle show-icon"> </div>
+
+ Код функции "УстановитьВремяХТМЛ"</summary>
+<div class="spoiler-content">
+<p> </p>
+<pre>
+
+<code class="language-onec8">&amp;НаКлиенте
+
+
+
+Процедура УстановитьВремяХТМЛ()
+
+
+
+                тЦвет  = "0,150,70";
+
+
+
+                ВремяХТМЛ = "&lt;html&gt;
+
+
+
+                |&lt;head&gt;
+
+
+
+                |&lt;style&gt;
+
+
+
+                |p {
+
+
+
+                |font-family: Arial;
+
+
+
+                |font-size: 20pt; /* Размер шрифта в пунктах */
+
+
+
+                |color: rgb(" + тЦвет + "); /* Цвет шрифта */
+
+
+
+                |}
+
+
+
+                |html { overflow:  hidden; } /* Скрываем вертикальную полосу прокрутки*/
+
+
+
+                |&lt;/style&gt;                           
+
+
+
+                |&lt;script type=""text/javascript""&gt;
+
+
+
+                |function startTime()
+
+
+
+                |{
+
+
+
+                |var tm=new Date();
+
+
+
+                |var h=tm.getHours();
+
+
+
+                |var m=tm.getMinutes();
+
+
+
+                |var s=tm.getSeconds();
+
+
+
+                |m=checkTime(m);
+
+
+
+                |s=checkTime(s);
+
+
+
+                |document.getElementById('txt').innerHTML=h+"":""+m+"":""+s;
+
+
+
+                |t=setTimeout('startTime()',500);
+
+
+
+                |}
+
+
+
+                |function checkTime(i)
+
+
+
+                |{
+
+
+
+                |if (i&lt;10)
+
+
+
+                |{
+
+
+
+                |i=""0"" + i;
+
+
+
+                |}
+
+
+
+                |return i;
+
+
+
+                |}
+
+
+
+                |&lt;/script&gt;
+
+
+
+                |&lt;/head&gt;
+
+
+
+                |&lt;body&gt;
+
+
+
+                |&lt;p id=""txt""&gt;&lt;/p&gt;
+
+
+
+                |&lt;/body&gt;
+
+
+
+                |&lt;/html&gt;";
+
+
+
+КонецПроцедуры</code></pre>
+</div>
+</details>
+<p><span><span><span>Цвет часов вынесен отдельно и мы можем привести заголовок к общему стилю.</span></span></span></p>
+<details class="spoiler">
+<summary class="spoiler-title">
+<div class="spoiler-toggle show-icon"> </div>
+
+ <span><span><span><span style="color:#4f81bd">Немного о цвете...</span></span></span></span></summary>
+<div class="spoiler-content">
+<p><span><span><span>Вот тут я конечно удивился. У псевдозаголовка установлен цвет из набора стилей (ЦветАкцента), оказывается из данного стиля вытащить палитру не так просто. <a href="https://infostart.ru/redirect.php?url=aHR0cDovL2FzZzEyOC5ydS8lRDElODYlRDAlQjIlRDAlQjUlRDElODItcmdiLSVEMCVCOCVEMCVCNy0lRDElODYlRDAlQjIlRDAlQjUlRDElODIlRDAlQjAtJUQxJTgxJUQxJTgyJUQwJUI4JUQwJUJCJUQxJThGLw==" rel="noopener noreferrer" target="_blank">Была найдена функция «ПолучитьАбсолютныйЦвет»</a>. Она оказалось не до конца рабочей. Главная причина она возвращает оттенок схожий, но не тот. К примеру цвет в стиле (0,150,70), цвет возвращаемый функцией (0,128,0). Неприятный момент.</span></span></span></p>
+<p><a href="img/1112550/f015e6e1b5615d84.jpg" rel="noopener" target="_blank"><img alt="" loading="lazy" src="img/1112550/f015e6e1b5615d84.jpg"/></a></p>
+<details class="spoiler">
+<summary class="spoiler-title">
+<div class="spoiler-toggle show-icon"> </div>
+
+ Код функции "ПолучитьАбсолютныйЦвет"</summary>
+<div class="spoiler-content">
+<p> </p>
+<pre>
+
+<code class="language-onec8">&amp;НаСервере
+
+
+
+Функция ПолучитьАбсолютныйЦвет(ИсходныйЦвет) Экспорт
+
+
+
+
+
+
+
+    Если ИсходныйЦвет.Вид = ВидЦвета.Абсолютный Тогда
+
+
+
+        Возврат ИсходныйЦвет;
+
+
+
+    КонецЕсли;
+
+
+
+
+
+
+
+    ТабДок = Новый ТабличныйДокумент;
+
+
+
+    ТабДок.Область("R1C1").ЦветФона = ИсходныйЦвет;
+
+
+
+    ВФ = ПолучитьИмяВременногоФайла("mxl");
+
+
+
+    ТабДок.Записать(ВФ, ТипФайлаТабличногоДокумента.MXL7);
+
+
+
+    ТабДок.Прочитать(ВФ);
+
+
+
+
+
+
+
+    АЦвет = ТабДок.Область("R1C1").ЦветФона;
+
+
+
+    ТабДок = Неопределено;
+
+
+
+    УдалитьФайлы(ВФ);
+
+
+
+
+
+
+
+    Возврат АЦвет;
+
+
+
+
+
+
+
+КонецФункции</code></pre>
+</div>
+</details>
+<p><span><span><span>Была найдена вторая функция - <a href="https://infostart.ru/public/484812/" rel="noopener noreferrer" target="_blank">«ПолучитьRGBЦвет»</a>, у меня она тоже не взлетела, вместо зеленого возвращает голубой. Но в комментарии привлек внимание код, который тоже не заработал. Но интуитивно добавил вторую строчку... и тут просто произошел парадокс. В комментарии отмечено назначение цвета фону, я добавил ещё строчку с "ЦветТекста" и именно тексту цвет установился, убрал строчку с "ЦветФона" и цвет тексту присваивается "Авто". Фича платформы? Код функции ниже (может работать как на сервере, так и на клиенте, установите нужную директиву, в примере &amp;НаКлиенте).</span></span></span></p>
+<pre>
+
+<code class="language-onec8">&amp;НаКлиенте
+
+Функция ПолучитьЦвет(ЦветСтиля)
+
+	ТекстХТМЛДокумента = "";
+
+	ФорматированныйДокумент = Новый ФорматированныйДокумент; 
+
+	ФорматированныйДокумент.Добавить("ОпределениеЦвета", Тип("ТекстФорматированногоДокумента")); 
+
+	ФорматированныйДокумент.Элементы[0].Элементы[0].ЦветФона = ЦветСтиля; //Не устанавливается хз почему, но если убрать, то и в ЦветТекста не встанет
+
+	ФорматированныйДокумент.Элементы[0].Элементы[0].ЦветТекста = ЦветСтиля;	//Устанавливается :)
+
+	ФорматированныйДокумент.ПолучитьHTML(ТекстХТМЛДокумента, Новый Структура); 
+
+	ФорматированныйДокумент.УстановитьHTML(ТекстХТМЛДокумента, Новый Структура); 
+
+	Возврат ФорматированныйДокумент.Элементы[0].Элементы[0].ЦветТекста;	
+
+КонецФункции
+
+</code></pre>
+<p><a href="img/1112550/37d86b163367cb75.jpg" rel="noopener" target="_blank"><img alt="" loading="lazy" src="img/1112550/37d86b163367cb75.jpg"/></a></p>
+<p><span><span><span>Теперь мы можем назначить цвет часам такой же как у псевдозаголовка. Для этого необходимо переписать строчку с назначением переменной "тЦвет" значения.</span></span></span></p>
+<pre>
+
+<code class="language-onec8">тЦвет = ПолучитьЦвет(ЦветаСтиля.ЦветАкцента); //Если мы знаем стиль
+
+
+
+//ИЛИ
+
+
+
+тЦвет = ПолучитьЦвет(Элементы.НадписьЗаголовок.ЦветТекста); //Если мы не знаем стиль :)
+
+
+
+//Где элемент "НадписьЗаголовок" - тот самый псевдозаголовок тип элемента "Декорация-Надпись"
+
+</code></pre>
+<p><span><span><span>В будущем изменение корпоративного стиля отразится и на псевдозаголовке.</span></span></span></p>
+<p><span><span><span>Если потребуется обратная функция, возвращаемое значение стиля по RGB-строке:</span></span></span></p>
+<details class="spoiler">
+<summary class="spoiler-title">
+<div class="spoiler-toggle show-icon"> </div>
+
+ Код функции "СформироватьСтиль"</summary>
+<div class="spoiler-content">
+<p> </p>
+<pre>
+
+<code class="language-onec8">&amp;НаСервере
+
+
+
+Функция СформироватьСтиль(аЦвет)
+
+
+
+                аЦвет = СтрЗаменить(аЦвет," ","");
+
+
+
+                Разделитель1 = Найти(аЦвет, ",");
+
+
+
+                R = Лев(аЦвет, Разделитель1-1);
+
+
+
+                GB = Прав(аЦвет, СтрДлина(аЦвет)-Разделитель1);
+
+
+
+                Разделитель2 = Найти(GB, ",");
+
+
+
+                G = Лев(GB, Разделитель2-1);
+
+
+
+                B = Прав(GB, СтрДлина(GB) - Разделитель2);              
+
+
+
+                СтильЦвет = Новый Цвет(R,G,B);         
+
+
+
+                Возврат               СтильЦвет;
+
+
+
+КонецФункции</code></pre>
+</div>
+</details>
+<p> </p>
+</div>
+</details>
+<p> </p>
+<div>
+<p class="MsoTitle"><span><span><span style="color:#17365d"><span>PS:</span></span></span></span></p>
+</div>
+<p><span><span><span>Так же можно вывести на форму аналоговые часы. Практически готовый алгоритм html-страницы можно взять на сайте<span style="color:#2980b9"> </span><a href="https://infostart.ru/redirect.php?url=aHR0cHM6Ly9jb2RlcGVuLmlvLyk=" rel="noopener noreferrer" style="color:blue;text-decoration:underline" target="_blank"><span style="color:#2980b9">https://codepen.io/</span></a>, демонстрация одного из алгоритмов ниже.</span></span></span></p>
+<p><a href="img/1112550/4abea4362e7629ee.gif" rel="noopener noreferrer" target="_blank"><img alt="" loading="lazy" src="img/1112550/4abea4362e7629ee.gif"/></a></p>
+<details class="spoiler">
+<summary class="spoiler-title">
+<div class="spoiler-toggle show-icon"> </div>
+
+ Текст HTML-страницы "Аналоговые часы в 1С"</summary>
+<div class="spoiler-content">
+<p> </p>
+<pre>
+
+<code>&lt;html&gt;&lt;head&gt;
+
+&lt;style&gt;
+
+body {
+
+	background: #282e3a;
+
+	color: #f9f9f9;
+
+	font: 100%/1.5em "Droid Sans", sans-serif;
+
+	margin: 0;
+
+}
+
+
+
+p { margin: 0; }
+
+
+
+ul {
+
+	list-style: none;
+
+	margin: 0;
+
+	padding: 0;
+
+}
+
+
+
+/* ---------- GENERAL-CLASSES ---------- */
+
+
+
+.container {
+
+	height: 228px;
+
+	left: 50%;
+
+	margin: -124px 0 0 -100px;
+
+	position: absolute;
+
+	top: 50%;
+
+	width: 200px;
+
+}
+
+
+
+/* ---------- APP ---------- */
+
+
+
+.app {
+
+	text-align: center;
+
+}
+
+
+
+.app-title {
+
+	font-size: 24px;
+
+	font-weight: bold;
+
+	text-shadow: 0 5px #15181f;
+
+}
+
+
+
+.clock {
+
+	background: #1a1d24;
+
+	border-radius: 35px;
+
+	-webkit-box-shadow: 0 8px 0 #15181f;
+
+	box-shadow: 0 8px 0 #15181f;
+
+	height: 200px;
+
+	margin-bottom: 24px;
+
+	position: relative;
+
+	width: 200px;
+
+}
+
+
+
+.clock-inner {
+
+	background: #f9f9f9;
+
+	border-radius: 50%;
+
+	height: 160px;
+
+	left: 50%;
+
+	margin: -80px 0 0 -80px;
+
+	position: absolute;
+
+	top: 50%;
+
+	width: 160px;
+
+}
+
+
+
+.clock-center,
+
+#clock-seconds,
+
+#clock-minutes,
+
+#clock-hours {
+
+	left: 50%;
+
+	position: absolute;
+
+	top: 50%;
+
+}
+
+
+
+.clock-center {
+
+	background: #1a1d24;
+
+	border-radius: 50%;
+
+	height: 12px;
+
+	margin: -6px 0 0 -6px;
+
+	width: 12px;
+
+	z-index: 4;
+
+}
+
+
+
+#clock-seconds {
+
+	background: #c40206;
+
+	border-radius: 2px;
+
+	height: 60px;
+
+	margin: -60px 0 0 -1px;
+
+	-webkit-transform-origin: 1px 60px;
+
+	-moz-transform-origin: 1px 60px;
+
+	-ms-transform-origin: 1px 60px;
+
+	-o-transform-origin: 1px 60px;
+
+	transform-origin: 1px 60px;
+
+	-webkit-transform: rotate(0deg);
+
+	-moz-transform: rotate(0deg);
+
+	-ms-transform: rotate(0deg);
+
+	-o-transform: rotate(0deg);
+
+	transform: rotate(0deg);
+
+	width: 2px;
+
+  z-index: 3;
+
+}
+
+
+
+#clock-minutes {
+
+	background: #aaa;
+
+	border-radius: 4px;
+
+	height: 50px;
+
+	margin: -50px 0 0 -2px;
+
+	-webkit-transform-origin: 2px 50px;
+
+	-moz-transform-origin: 2px 50px;
+
+	-ms-transform-origin: 2px 50px;
+
+	-o-transform-origin: 2px 50px;
+
+	transform-origin: 2px 50px;
+
+	-webkit-transform: rotate(0deg);
+
+	-moz-transform: rotate(0deg);
+
+	-ms-transform: rotate(0deg);
+
+	-o-transform: rotate(0deg);
+
+	transform: rotate(0deg);
+
+	width: 4px;
+
+  z-index: 2;
+
+}
+
+
+
+#clock-hours {
+
+	background: #1a1d24;
+
+	border-radius: 4px;
+
+	height: 40px;
+
+	margin: -40px 0 0 -2px;
+
+	-webkit-transform-origin: 2px 40px;
+
+	-moz-transform-origin: 2px 40px;
+
+	-ms-transform-origin: 2px 40px;
+
+	-o-transform-origin: 2px 40px;
+
+	transform-origin: 2px 40px;
+
+	-webkit-transform: rotate(0deg);
+
+	-moz-transform: rotate(0deg);
+
+	-ms-transform: rotate(0deg);
+
+	-o-transform: rotate(0deg);
+
+	transform: rotate(0deg);
+
+	width: 4px;
+
+  z-index: 1;
+
+}
+
+
+
+.clock-numbers {
+
+	color: #888;
+
+	display: block;
+
+	font-size: 16px;
+
+	font-weight: bold;
+
+	height: 120px;
+
+	margin: -60px 0 0 -60px;
+
+	left: 50%;
+
+	position: absolute;
+
+	top: 50%;
+
+	width: 120px;
+
+}
+
+
+
+.clock-numbers li {
+
+	height: 20px;
+
+	line-height: 20px;
+
+	margin: -10px;
+
+	position: absolute;
+
+	text-align: center;
+
+	width: 20px;
+
+}
+
+
+
+.clock-numbers li:nth-child(1) {
+
+	left: 50%;
+
+	top: 0;
+
+}
+
+
+
+.clock-numbers li:nth-child(2) {
+
+	right: 0;
+
+	top: 50%;
+
+}
+
+
+
+.clock-numbers li:nth-child(3) {
+
+	bottom: 0;
+
+	left: 50%;
+
+}
+
+
+
+.clock-numbers li:nth-child(4) {
+
+	left: 0;
+
+	top: 50%;
+
+}
+
+&lt;/style&gt;
+
+&lt;script&gt;
+
+function startTime() 
+
+{
+
+
+
+	var clockSeconds = document.getElementById("clock-seconds"),
+
+	clockMinutes = document.getElementById("clock-minutes"),
+
+	clockHours = document.getElementById("clock-hours");
+
+
+
+	function getTime() {
+
+
+
+		var date = new Date(),
+
+		seconds = date.getSeconds(),
+
+		minutes = date.getMinutes(),
+
+		hours = date.getHours(),
+
+
+
+		degSeconds = seconds * 360 / 60,
+
+		degMinutes = (minutes + seconds / 60) * 360 / 60,
+
+		degHours = (hours + minutes / 60 + seconds / 60 / 60) * 360 / 12;
+
+
+
+		clockSeconds.setAttribute('style', '-webkit-transform: rotate(' + degSeconds + 'deg); -moz-transform: rotate(' + degSeconds + 'deg); -ms-transform: rotate(' + degSeconds + 'deg); -o-transform: rotate(' + degSeconds + 'deg); transform: rotate(' + degSeconds + 'deg);');
+
+		clockMinutes.setAttribute('style', '-webkit-transform: rotate(' + degMinutes + 'deg); -moz-transform: rotate(' + degMinutes + 'deg); -ms-transform: rotate(' + degMinutes + 'deg); -o-transform: rotate(' + degMinutes + 'deg); transform: rotate(' + degMinutes + 'deg);');
+
+		clockHours.setAttribute('style', '-webkit-transform: rotate(' + degHours + 'deg); -moz-transform: rotate(' + degHours + 'deg); -ms-transform: rotate(' + degHours + 'deg); -o-transform: rotate(' + degHours + 'deg); transform: rotate(' + degHours + 'deg);');
+
+	}
+
+
+
+	setInterval(getTime, 1000);
+
+	getTime();
+
+
+
+} 
+
+&lt;/script&gt;
+
+&lt;title&gt;&lt;/title&gt;
+
+	&lt;meta charset="UTF-8"&gt;
+
+	&lt;title&gt;Clock App Icon&lt;/title&gt;
+
+
+
+	&lt;link rel="stylesheet" href="/redirect.php?url=aHR0cHM6Ly9mb250cy5nb29nbGVhcGlzLmNvbS9jc3M/ZmFtaWx5PURyb2lkK1NhbnM6NDAwLDcwMA=="&gt;
+
+
+
+&lt;/head&gt;
+
+&lt;body
+
+
+
+	&lt;div class="container"&gt;
+
+
+
+		&lt;div class="app"&gt;
+
+
+
+			&lt;div class="clock"&gt;
+
+
+
+				&lt;div class="clock-inner"&gt;
+
+
+
+					&lt;div class="clock-center"&gt;&lt;/div&gt;
+
+					&lt;div id="clock-seconds"&gt;&lt;/div&gt;
+
+					&lt;div id="clock-minutes"&gt;&lt;/div&gt;
+
+					&lt;div id="clock-hours"&gt;&lt;/div&gt;
+
+
+
+					&lt;ul class="clock-numbers"&gt;
+
+
+
+						&lt;li&gt;12&lt;/li&gt;
+
+						&lt;li&gt;3&lt;/li&gt;
+
+						&lt;li&gt;6&lt;/li&gt;
+
+						&lt;li&gt;9&lt;/li&gt;
+
+
+
+					&lt;/ul&gt;
+
+
+
+				&lt;/div&gt; &lt;!-- end clock-inner --&gt;
+
+
+
+			&lt;/div&gt; &lt;!-- end clock --&gt;
+
+
+
+			&lt;p class="app-title"&gt;Аналоговые часы в 1С&lt;/p&gt;
+
+
+
+		&lt;/div&gt; &lt;!-- end app --&gt;
+
+
+
+	&lt;/div&gt; &lt;!-- end container --&gt;
+
+	
+
+&lt;/body&gt;
+
+&lt;/html&gt;</code></pre>
+<p> </p>
+</div>
+</details>
+<p> </p>
+<p><span><span><span>Всем удачного кодинга!</span></span></span></p>
+<p><span style="color:#27ae60"><strong>//+++ Обновление публикации от 31.08.2020 г.</strong></span></p>
+<p><strong><span style="color:#27ae60">//     </span><u><a href="https://infostart.ru/1c/articles/1284403/" rel="noopener noreferrer" target="_blank"><span style="color:#27ae60">Посмотрите новую статью "Динамическое формирование интерфейса"</span></a></u></strong></p>
+<p><span style="color:#27ae60"><strong>//--- Обновление публикации от 31.08.2020 г.</strong></span></p>
+</div></div><footer><a href="https://article.kotov.top/">← Все статьи</a><a href="https://infostart.ru/1c/articles/1112550/" target="_blank" rel="noopener">Оригинал на Инфостарте ↗</a></footer></article></main><dialog><button aria-label="Закрыть">×</button><img alt=""></dialog><script src="home-link.js"></script></html>

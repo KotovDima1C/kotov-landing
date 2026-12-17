@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://article.kotov.top/sitemap.xml

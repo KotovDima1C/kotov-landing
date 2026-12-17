@@ -1,0 +1,174 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="https://article.kotov.top/article-1196810.html"><meta name="description" content="Для реквизита составного типа необходимо ограничить список выбора типов."><meta property="og:title" content="Журнал Котова · [Шпаргалка] Предустановка типа для составного реквизита · Дмитрий Котов"><meta property="og:url" content="https://article.kotov.top/article-1196810.html"><meta property="og:type" content="article"><meta property="og:image" content="https://article.kotov.top/img/press/1196810.webp"><meta name="referrer" content="no-referrer"><title>Журнал Котова · [Шпаргалка] Предустановка типа для составного реквизита · Дмитрий Котов</title><link rel="icon" href="img/favicon.svg"><link rel="stylesheet" href="shared/fonts.css"><link rel="stylesheet" href="shared/consent.css"><script defer src="shared/counters.js"></script><script defer src="shared/consent.js" data-site="article"></script><link rel="stylesheet" href="reader.css"><link rel="stylesheet" href="journal.css"><script defer src="reader.js"></script>
+<header><a class="home" href="https://kotov.top/"><img src="img/favicon.svg" width="36" height="36" alt="">kotov.top</a><nav><a href="https://article.kotov.top/">Журнал Котова</a><a href="https://infostart.ru/profile/564942/objects/" target="_blank" rel="noopener">Инфостарт ↗</a><a href="https://github.com/KotovDima1C" target="_blank" rel="noopener">GitHub ↗</a></nav></header>
+<main><article><div class="meta">Дмитрий Котов　 /　 <a href="https://infostart.ru/1c/articles/1196810/" target="_blank" rel="noopener">Оригинал на Инфостарте ↗</a></div><h1>[Шпаргалка] Предустановка типа для составного реквизита</h1><p class="lead">Для реквизита составного типа необходимо ограничить список выбора типов.</p><div class="gallery"><a href="img/1196810/5db250514bfba9d4.jpg" target="_blank" rel="noopener"><img loading="lazy" src="img/1196810/5db250514bfba9d4.jpg" alt="Иллюстрация 1"></a><a href="img/1196810/d4c58eed0781013b.jpg" target="_blank" rel="noopener"><img loading="lazy" src="img/1196810/d4c58eed0781013b.jpg" alt="Иллюстрация 2"></a></div><div id="text"><div>
+<p><span><span><span>Добрый день, Коллеги!</span></span></span></p>
+<div>
+<h2><span><span><span style="color:#2e74b5"><span>Задача</span></span></span></span></h2>
+</div>
+<p><span><span><span>Смоделируем задачу: необходимо ограничить список выбора типов поля формы до необходимого количества и определить тип по умолчанию.</span></span></span></p>
+<div>
+<h2><span><span><span style="color:#2e74b5"><span>Пример</span></span></span></span></h2>
+</div>
+<p><span><span><span>Есть реквизит «Водитель», составной тип: СправочникСсылка.Пользователи, СправочникСсылка.ФизическиеЛица, СправочникСсылка.Сотрудники и Строка. Необходимо реализовать диалог выбора из списка типов с ограничением до двух: СправочникСсылка.Сотрудники и Строка.</span></span></span></p>
+<div>
+<h2><span><span><span style="color:#2e74b5"><span>Тестовый стенд</span></span></span></span></h2>
+</div>
+<p class="MsoNoSpacing"><span><span>Конфигурация 1C:ERP 2.4.6.230</span></span></p>
+<p class="MsoNoSpacing"><span><span>Платформа 8.3.12.1714</span></span></p>
+<p class="MsoNoSpacing"><span><span>и</span></span></p>
+<p class="MsoNoSpacing"><span><span>Конфигурация 1C:ERP 2.4.11.56</span></span></p>
+<p class="MsoNoSpacing"><span><span>Платформа 8.3.15.1700</span></span></p>
+<div>
+<h2><span><span><span style="color:#2e74b5"><span>Решение</span></span></span></span></h2>
+</div>
+<p><span><span><span>Реквизит формы «ВыборТипа» (тип: Булево) – хранит состояние вызова диалога выбора типа.</span></span></span></p>
+<p><span><span><span>Реквизит формы «Водитель» содержит составной типа, описанный в примере, для его элемента формы «Водитель» необходимо установить свойство «КнопкаОчистки» в состояние «Истина» и определим события: НачалоВыбора и Очистка.</span></span></span></p>
+<p><span><span><span><a href="img/1196810/7276d60ec813a108.jpg" rel="noopener" target="_blank"><img alt="" loading="lazy" src="img/1196810/7276d60ec813a108.jpg"/></a></span></span></span></p>
+<details class="spoiler">
+<summary class="spoiler-title">
+<div class="spoiler-toggle hide-icon"> </div>
+
+ Код модуля формы</summary>
+<div class="spoiler-content">
+<p> </p>
+<pre>
+
+<code class="language-onec8">
+
+&amp;НаКлиенте
+
+Процедура ПриОткрытии(Отказ)
+
+	
+
+	ВыборТипа = ЛОЖЬ;
+
+	
+
+	//Определяем тип по умолчанию
+
+	Элементы.Водитель.ОграничениеТипа = Новый ОписаниеТипов("СправочникСсылка.Сотрудники");
+
+	
+
+	//Если тип по умолчанию не нужен, можно использовать:
+
+	//СброситьТипы();
+
+	
+
+КонецПроцедуры
+
+
+
+&amp;НаКлиенте
+
+Процедура СброситьТипы()
+
+	ВыборТипа = ИСТИНА;
+
+	//++ это делается для того, чтобы появилась кнопочка "..." выбора типа :)
+
+	ДоступныеТипы = Новый Массив;
+
+	ДоступныеТипы.Добавить("Строка");
+
+	ДоступныеТипы.Добавить("СправочникСсылка.Сотрудники");
+
+	Элементы.Водитель.ОграничениеТипа = Новый ОписаниеТипов(ДоступныеТипы);
+
+	//--
+
+КонецПроцедуры
+
+
+
+&amp;НаКлиенте
+
+Процедура ВодительОчистка(Элемент, СтандартнаяОбработка)
+
+	СброситьТипы();
+
+КонецПроцедуры
+
+
+
+&amp;НаКлиенте
+
+Процедура ВодительНачалоВыбора(Элемент, ДанныеВыбора, СтандартнаяОбработка)
+
+	
+
+	Если НЕ ЗначениеЗаполнено(Водитель) И ВыборТипа Тогда
+
+		СтандартнаяОбработка = ЛОЖЬ;
+
+		сзТипы = Новый СписокЗначений();
+
+		сзТипы.Добавить(0,"Сотрудники");
+
+		сзТипы.Добавить(1,"Строкой");
+
+		ооВыборЗначенияТипа = Новый ОписаниеОповещения("ВыборЗначенияТипа",ЭтотОбъект);
+
+		сзТипы.ПоказатьВыборЭлемента(
+
+			ооВыборЗначенияТипа,	//Вызов процедуры оповещения
+
+			"Выберите справочник",	//Заголовок диалогового окна выбора типа
+
+			сзТипы[1]				//Первоначально позиционирование на значение выбора
+
+			);
+
+		ВыборТипа = ЛОЖЬ;
+
+	КонецЕсли;		
+
+	
+
+КонецПроцедуры
+
+
+
+&amp;НаКлиенте
+
+Процедура ВыборЗначенияТипа(Результат, ДополнительныеПараметры) Экспорт
+
+	
+
+	Если Результат = Неопределено Тогда Возврат КонецЕсли;
+
+	
+
+	Если Результат.Значение = 0 Тогда	
+
+		Элементы.Водитель.ОграничениеТипа = Новый ОписаниеТипов("СправочникСсылка.Сотрудники");
+
+	ИначеЕсли Результат.Значение = 1 Тогда
+
+		Элементы.Водитель.ОграничениеТипа = Новый ОписаниеТипов("Строка");
+
+	КонецЕсли;	
+
+	
+
+КонецПроцедуры
+
+</code></pre>
+<p> </p>
+</div>
+</details>
+<div>
+<h2><span><span><span style="color:#2e74b5"><span>Результат</span></span></span></span></h2>
+</div>
+<p> </p>
+<p><a href="img/1196810/93242c516e2026fb.gif" rel="noopener" target="_blank"><img alt="" loading="lazy" src="img/1196810/93242c516e2026fb.gif"/></a></p>
+<div>
+<h2><span><span><span style="color:#2e74b5"><span>Резюме</span></span></span></span></h2>
+</div>
+<p><span><span><span>Использовать данный вариант диалога выбора типов можно не только при ограничении списка, но также при задании своего порядка. Пример:</span></span></span></p>
+<p><a href="img/1196810/b4fe0f6987e3caa3.jpg" rel="noopener" target="_blank"><img alt="" loading="lazy" src="img/1196810/b4fe0f6987e3caa3.jpg"/></a></p>
+<p> </p>
+<p><span><span><span>Удачного кодинга!</span></span></span></p>
+</div></div><footer><a href="https://article.kotov.top/">← Все статьи</a><a href="https://infostart.ru/1c/articles/1196810/" target="_blank" rel="noopener">Оригинал на Инфостарте ↗</a></footer></article></main><dialog><button aria-label="Закрыть">×</button><img alt=""></dialog><script src="home-link.js"></script></html>

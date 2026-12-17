@@ -1,0 +1,294 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="https://article.kotov.top/article-1063168.html"><meta name="description" content="Разработка интерфейса взаимодействия пользователей, не знающих 1С, но вынужденных работать в системе."><meta property="og:title" content="Журнал Котова · [История разработки] Терминал путевых листов (АвтоГРАФ 5) · Дмитрий Котов"><meta property="og:url" content="https://article.kotov.top/article-1063168.html"><meta property="og:type" content="article"><meta property="og:image" content="https://article.kotov.top/img/press/1063168.webp"><meta name="referrer" content="no-referrer"><title>Журнал Котова · [История разработки] Терминал путевых листов (АвтоГРАФ 5) · Дмитрий Котов</title><link rel="icon" href="img/favicon.svg"><link rel="stylesheet" href="shared/fonts.css"><link rel="stylesheet" href="shared/consent.css"><script defer src="shared/counters.js"></script><script defer src="shared/consent.js" data-site="article"></script><link rel="stylesheet" href="reader.css"><link rel="stylesheet" href="journal.css"><script defer src="reader.js"></script>
+<header><a class="home" href="https://kotov.top/"><img src="img/favicon.svg" width="36" height="36" alt="">kotov.top</a><nav><a href="https://article.kotov.top/">Журнал Котова</a><a href="https://infostart.ru/profile/564942/objects/" target="_blank" rel="noopener">Инфостарт ↗</a><a href="https://github.com/KotovDima1C" target="_blank" rel="noopener">GitHub ↗</a></nav></header>
+<main><article><div class="meta">Дмитрий Котов　 /　 <a href="https://infostart.ru/1c/articles/1063168/" target="_blank" rel="noopener">Оригинал на Инфостарте ↗</a></div><h1>[История разработки] Терминал путевых листов (АвтоГРАФ 5)</h1><p class="lead">Разработка интерфейса взаимодействия пользователей, не знающих 1С, но вынужденных работать в системе.</p><div class="gallery"><a href="img/1063168/0220749f7814c876.jpg" target="_blank" rel="noopener"><img loading="lazy" src="img/1063168/0220749f7814c876.jpg" alt="Иллюстрация 1"></a><a href="img/1063168/79ec297e47051a59.jpg" target="_blank" rel="noopener"><img loading="lazy" src="img/1063168/79ec297e47051a59.jpg" alt="Иллюстрация 2"></a><a href="img/1063168/299ec6811952990e.jpg" target="_blank" rel="noopener"><img loading="lazy" src="img/1063168/299ec6811952990e.jpg" alt="Иллюстрация 3"></a><a href="img/1063168/ce24829137418b32.jpg" target="_blank" rel="noopener"><img loading="lazy" src="img/1063168/ce24829137418b32.jpg" alt="Иллюстрация 4"></a><a href="img/1063168/c765a8694c820659.jpg" target="_blank" rel="noopener"><img loading="lazy" src="img/1063168/c765a8694c820659.jpg" alt="Иллюстрация 5"></a><a href="img/1063168/cecf155067fad96f.jpg" target="_blank" rel="noopener"><img loading="lazy" src="img/1063168/cecf155067fad96f.jpg" alt="Иллюстрация 6"></a><a href="img/1063168/c443703caec9742d.jpg" target="_blank" rel="noopener"><img loading="lazy" src="img/1063168/c443703caec9742d.jpg" alt="Иллюстрация 7"></a><a href="img/1063168/b42b52245f001323.jpg" target="_blank" rel="noopener"><img loading="lazy" src="img/1063168/b42b52245f001323.jpg" alt="Иллюстрация 8"></a><a href="img/1063168/f3970703916565db.jpg" target="_blank" rel="noopener"><img loading="lazy" src="img/1063168/f3970703916565db.jpg" alt="Иллюстрация 9"></a><a href="img/1063168/7234cd66481776b5.jpg" target="_blank" rel="noopener"><img loading="lazy" src="img/1063168/7234cd66481776b5.jpg" alt="Иллюстрация 10"></a><a href="img/1063168/4294b0658d68b6cc.jpg" target="_blank" rel="noopener"><img loading="lazy" src="img/1063168/4294b0658d68b6cc.jpg" alt="Иллюстрация 11"></a><a href="img/1063168/6cb68bfe3f8b61cc.jpg" target="_blank" rel="noopener"><img loading="lazy" src="img/1063168/6cb68bfe3f8b61cc.jpg" alt="Иллюстрация 12"></a></div><div id="text"><div>
+<p><span><span><span>Добрый день, Коллеги!</span></span></span></p>
+<p> </p>
+<p><span><span><span><span>В публикации рассказана история разработки автоматизированного рабочего места для взаимодействия пользователей, не знающих «1С», но вынужденных работать в информационной системе. В прошлом году выставлялся с данным проектом на мастер-класс Infostart Ivent 2018, но не прошел отбор.</span></span></span></span></p>
+<p><span><span><span><span>Разработка является первой версий запущенного прикладного решения. По традиции принимаются замечания и советы.</span></span></span></span></p>
+<h2 style="text-align:center"><span><span><span style="color:#1f497d"><span><a href="img/1063168/90eba8147d81b6be.jpg" rel="noopener" target="_blank"><img alt="" loading="lazy" src="img/1063168/90eba8147d81b6be.jpg"/></a> Проблема <a href="img/1063168/b0031578a16d7d31.jpg" rel="noopener" target="_blank"><img alt="" loading="lazy" src="img/1063168/b0031578a16d7d31.jpg"/></a></span></span></span></span></h2>
+<p><span><span><span>У кого-то автоматизация, а у кого-то оптимизация расходов, так и на этом предприятии. Оптимизировали, оптимизировали и выоптимизировали. Совмещения, нужно больше совмещений! В результате в информационной системе транспортного отдела, построенной на прикладном решении «РАРУС:УАТ» второй версии, остался работать один сотрудник по стандартной пятидневке. При этом, «вы сидите? сядьте», все водители работают по сменному графику всю неделю, «забавно? нет». Забыл добавить, диспетчер (тот единственный «специалист»), работает с 08:00 до 17:00 часов, а водители приходят на два часа раньше и возвращаются как минимум на три часа позже. Фактически диспетчер и водитель никогда не пересекаются. Многие водители стали возвращать путевые листы в конце месяца «пачкой». Данный хаос всех устраивал кроме бухгалтерии, которой нужен был безошибочный учёт ГСМ и своевременный возврат путевых листов.</span></span></span></p>
+<h2 style="text-align:center"><span><span><span style="color:#1f497d"><span><a href="img/1063168/90eba8147d81b6be.jpg" rel="noopener" target="_blank"><img alt="" loading="lazy" src="img/1063168/90eba8147d81b6be.jpg"/></a> Задача <a href="img/1063168/b0031578a16d7d31.jpg" rel="noopener" target="_blank"><img alt="" loading="lazy" src="img/1063168/b0031578a16d7d31.jpg"/></a></span></span></span></span></h2>
+<p><span><span><span>Проанализировать бизнес-процесс по движению путевых листов и предложить вариант решения сложившейся проблемы по несвоевременному расчёту путевых листов в системе «РАРУС:УАТ». Уйти от показателей одометра, перейти на учёт показателей системы спутникового мониторинга и автоматизировать получение данных в учетную систему.</span></span></span></p>
+<h2 style="text-align:center"><span><span><span style="color:#1f497d"><span><a href="img/1063168/28d5709565ad9aa2.jpg" rel="noopener" target="_blank"><img alt="" loading="lazy" src="img/1063168/28d5709565ad9aa2.jpg"/></a> Терминал путевых листов <a href="img/1063168/ff1fee2aa1e1f280.jpg" rel="noopener" target="_blank"><img alt="" loading="lazy" src="img/1063168/ff1fee2aa1e1f280.jpg"/></a></span></span></span></span></h2>
+<p><span><span><span>Первое что приходит в голову естественно внедрить готовое решение – «Терминал путевых листов». В момент приобретения прикладного решения «РАРУС:УАТ» в презентациях не совсем информативно был описан процесс работы с терминалами. Помимо терминала также необходимо связать систему «РАРУС:УАТ» с системой мониторинга «Автограф» четвертой версии. Технология интеграции в прикладном решении от компании «РАРУС» была построена на обмене через OLE, ещё и через отдельную утилиту, за которой нужен глаз да глаз.</span></span></span></p>
+<p><span><span><span>В результате мы получим не зависимый интерфейс, с помощью которого водитель может взаимодействовать с системой «РАРУС:УАТ», самостоятельно получать и сдавать путевые листы.  Это полностью решает проблему всей задачи.</span></span></span></p>
+<h2 style="text-align:center"><span><span><span style="color:#1f497d"><span><a href="img/1063168/90eba8147d81b6be.jpg" rel="noopener" target="_blank"><img alt="" loading="lazy" src="img/1063168/90eba8147d81b6be.jpg"/></a> Выбор терминала <a href="img/1063168/b0031578a16d7d31.jpg" rel="noopener" target="_blank"><img alt="" loading="lazy" src="img/1063168/b0031578a16d7d31.jpg"/></a></span></span></span></span></h2>
+<p style="text-align:center"><a href="img/1063168/65b94d2ce4e3ecc0.jpg" rel="noopener" target="_blank"><img alt="" loading="lazy" src="img/1063168/65b94d2ce4e3ecc0.jpg"/></a></p>
+<p><span><span><span>Изобретать велосипед не будем, пойдём и купим. Проанализировал рынок, терминалов было много и все, с заявления производителей, интегрируются с «РАРУС:УАТ» второй версии. Круто? Круто! Удалось собрать три коммерческих предложения. Средняя цена одного терминала 200 000 рублей. Настораживало только магическое слово «интеграция», будет ли она такой простой на практике. Коммерческие предложения были взяты на рассмотрение, а тем временем…</span></span></span></p>
+<h2 style="text-align:center"><span><span><span style="color:#1f497d"><span><a href="img/1063168/90eba8147d81b6be.jpg" rel="noopener" target="_blank"><img alt="" loading="lazy" src="img/1063168/90eba8147d81b6be.jpg"/></a> Хаос <a href="img/1063168/b0031578a16d7d31.jpg" rel="noopener" target="_blank"><img alt="" loading="lazy" src="img/1063168/b0031578a16d7d31.jpg"/></a></span></span></span></span></h2>
+<p><span><span><span>На руку или нет, но к проблеме неожиданно были привлечены специалисты: программист-разработчик и главный диспетчер из другого «дружественного» предприятия. Напомню, творился полный хаос, поэтому в обход меня, привлекли меня же. Так бывает, было забавно и смешно. Управленец очень сильно огорчился, что не смог свалить проблему «хаоса» на программиста и программу. Но был и плюс, к проблеме удалось подключить опытного второго специалиста – «главного диспетчера».</span></span></span></p>
+<p><span><span><span>Парень толковый, чуть постарше меня быстро с ним нашли общий язык. Отличительная черта – «быстрое решение проблем». Важный момент - парень являлся начальником своего департамента и имеет хорошие рычаги давления. Мне это сначала очень понравилось, так как возня на месте стала обрастать растягиванием сроков. Имея опыт, главный диспетчер быстро заставил перейти на новую версию системы мониторинга «Автограф», объяснив, что пятая версия ведёт более точный расчёт пробега и расхода топлива. Кто с ним поспорит – он авторитет. Тем более его направление уже год работает на свежем «Автографе» и система закрепила за собой более стабильный показатель.</span></span></span></p>
+<h2 style="text-align:center"><span><span><span style="color:#1f497d"><span><a href="img/1063168/90eba8147d81b6be.jpg" rel="noopener" target="_blank"><img alt="" loading="lazy" src="img/1063168/90eba8147d81b6be.jpg"/></a> Автограф 5 <a href="img/1063168/b0031578a16d7d31.jpg" rel="noopener" target="_blank"><img alt="" loading="lazy" src="img/1063168/b0031578a16d7d31.jpg"/></a></span></span></span></span></h2>
+<p><span><span><span>«Автограф 4 умер, да здравствует Автограф 5!» После обновления спутниковой системы мониторинга уже было не до терминалов, мы потеряли основу – интеграцию с «РАРУС:УАТ». После длительной переписки с разработчиками компании «РАРУС» и анализом программного кода выяснил, что разработки были начаты и резко закончены безрезультатно. Весь программный код закомментирован, интерфейсная часть скрыта. От компании «РАРУС» удалось получить категоричное «Нет и не будет».</span></span></span></p>
+<p><span><span><span>Пишем свою интеграцию. Опыт у нашего холдинга, как выяснилось, уже был, правда, создатель первоисточника уже давно не работает у нас. Остальные пожимали плечами и типа сам разбирайся. Интеграция была реализована для «РАРУС:УАТ» первой версии. Разобрался. Выяснилась хорошая новость - у «Автограф» есть HTTP-сервер, все полезные ссылки в конце публикации.</span></span></span></p>
+<p><span><span><span>Есть два варианта использования веб-сервиса. Первый вариант, когда сервер «Автографа» установлен в вашей локальной сети. Второй вариант, когда вы пользуетесь услугами провайдера, провайдер в свою очередь предоставляет вам доступ к его серверу. </span></span></span></p>
+<p><span><span><span>Ранее в нашем предприятии был реализован первый вариант с парсингом XML файла, возвращаемого по HTTP запросу – «GetTrips». Нужно было реализовать второй вариант со службой «AGDataLoader». Неожиданный момент, возвращаемые XML схемы оказались разные, смотрите скриншот ниже. Изменения не значительные, но любопытный факт.</span></span></span></p>
+<p style="text-align:center"><span><span><span><a href="img/1063168/e1dbe7cf7e2e3cb9.jpg" rel="noopener noreferrer" target="_blank"><img alt="" loading="lazy" src="img/1063168/e1dbe7cf7e2e3cb9.jpg"/></a></span></span></span></p>
+<p><span><span><span>Важный нюанс, что для сервера и для службы, нужно писать разные запросы.</span></span></span></p>
+<p><span><span><span>Пример запроса к серверу:</span></span></span></p>
+<pre>
+
+<code>http://&lt;ИмяСервера&gt;:&lt;Порт&gt;/GetTrips/&lt;ИмяСхемы&gt;/&lt;ИдентификаторТС&gt;/&lt;ДатаНачала&gt;/&lt;ДатаОкончания&gt;/0</code></pre>
+<p><span><span><span>Пример запроса к службе: </span></span></span></p>
+<pre>
+
+<code>http://&lt;ИмяСервера&gt;:&lt;Порт&gt;/GetTrips/&lt;ИмяСхемы&gt;/&lt;ИдентификаторТС&gt;/&lt;ДатаНачала&gt;/&lt;ДатаОкончания&gt;/0/*/*</code></pre>
+<p><span><span><span>Вся «соль» в «/*/*» в конце одного запроса и в отсутствии их в конце другого, без них и сними запрос работать не будет в том или ином варианте. </span></span></span><span><span><span>Понятно, немного разный алгоритм парсинга и формирования строки запроса. Как-то это странно со стороны разработчиков «Автограф 5», зачем такие неувязочки.</span></span></span></p>
+<p><span><span><span>Интеграция разработана и запущена. В конфигурацию добавлен интерфейс настройки интеграции. Так же полученные данные хранятся прямо в путевом листе. Ниже скриншоты разработанной интерфейсной части.</span></span></span></p>
+<p style="text-align:center"><span><span><span><a href="img/1063168/9a9332e4d2c44175.jpg" rel="noopener noreferrer" target="_blank"><img alt="" loading="lazy" src="img/1063168/9a9332e4d2c44175.jpg"/></a></span></span></span></p>
+<div class="scroll"><table>
+<tbody>
+<tr>
+<td><a href="img/1063168/545164dd637ed549.jpg" rel="noopener noreferrer" target="_blank"><img alt="" loading="lazy" src="img/1063168/545164dd637ed549.jpg"/></a></td>
+<td><a href="img/1063168/299ec6811952990e.jpg" rel="noopener noreferrer" target="_blank"><img alt="" loading="lazy" src="img/1063168/299ec6811952990e.jpg"/></a></td>
+<td><a href="img/1063168/56e8234cda7d6de2.jpg" rel="noopener noreferrer" target="_blank"><img alt="" loading="lazy" src="img/1063168/56e8234cda7d6de2.jpg"/></a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 style="text-align:center"><span><span><span style="color:#1f497d"><span><a href="img/1063168/28d5709565ad9aa2.jpg" rel="noopener" target="_blank"><img alt="" loading="lazy" src="img/1063168/28d5709565ad9aa2.jpg"/></a> Свой проект «Терминал путевых листов» <a href="img/1063168/ff1fee2aa1e1f280.jpg" rel="noopener" target="_blank"><img alt="" loading="lazy" src="img/1063168/ff1fee2aa1e1f280.jpg"/></a></span></span></span></span></h2>
+<p><span><span><span>Разработали интеграцию, разработаем и терминал. Теперь готовые решения не подходили. Во-первых слишком сложный юзабилити. Во-вторых, будут ли они работать с «Автограф 5» не известно. В-третьих, спортивный интерес применить на практике «сенсорный интерфейс» с новым режимом «Киоск».</span></span></span></p>
+<p style="text-align:center"><a href="img/1063168/ce24829137418b32.jpg" rel="noopener noreferrer" target="_blank"><img alt="" loading="lazy" src="img/1063168/ce24829137418b32.jpg"/></a></p>
+<p><span><span><span>Был разработан проект. Подготовлена презентация для бизнеса, с описанием подробного бизнес-процесса взаимодействия диспетчера и водителя через терминал путевых листов в системе «РАРУС:УАТ». Топ менеджмент согласовал. </span></span></span></p>
+<h2 style="text-align:center"><span><span><span style="color:#1f497d"><span><a href="img/1063168/90eba8147d81b6be.jpg" rel="noopener" target="_blank"><img alt="" loading="lazy" src="img/1063168/90eba8147d81b6be.jpg"/></a> Ожидание <a href="img/1063168/b0031578a16d7d31.jpg" rel="noopener" target="_blank"><img alt="" loading="lazy" src="img/1063168/b0031578a16d7d31.jpg"/></a></span></span></span></span></h2>
+<p><span><span><span>Требования к разработке интерфейсной части терминала - это простота использования. </span></span></span></p>
+<p><span><span><span>Небольшая ремарка. На тот момент ещё не был в курсе об аналогичном проекте от компании «РАРУС», которые начали разработку, но как-то это мы не увидели. Главная причина – это отсутствие необходимости обновлять конфигурацию «РАРУС:УАТ».</span></span></span></p>
+<p><span><span><span>Интерфейс предполагался простой. Авторизация пользователя не требуется. Кнопки должны быть размером с кулак, так как именно такого размера пальцы у настоящих мужиков - водителей большегрузов. Один раз услышал прекрасную фразу-требование к юзабилити – «Чтобы могла разобраться моя бабушка». Это был тот случай.</span></span></span></p>
+<p style="text-align:center"><a href="img/1063168/18b0faa58873fc88.jpg" rel="noopener noreferrer" target="_blank"><img alt="" loading="lazy" src="img/1063168/18b0faa58873fc88.jpg"/></a></p>
+<p><span><span><span>Были выделены два бизнес-процесса: «Получить» и «Сдать». Бизнес-процесс «Получить» состоял из нескольких этапов: «Выбор водителя»; «Выбор путевого листа»; «Ознакомление и печать». Бизнес-процесс «Сдать» состоял из этапов: «Отсканировать ПЛ»; «Определиться были заправки или нет»; «Если были заправки, внести итоговое количество ГСМ»; «Скорректировать дату возвращения»; «Подтвердить сводную информацию».</span></span></span></p>
+<h2 style="text-align:center"><span><span><span style="color:#1f497d"><span><a href="img/1063168/90eba8147d81b6be.jpg" rel="noopener" target="_blank"><img alt="" loading="lazy" src="img/1063168/90eba8147d81b6be.jpg"/></a> Реальность <a href="img/1063168/b0031578a16d7d31.jpg" rel="noopener" target="_blank"><img alt="" loading="lazy" src="img/1063168/b0031578a16d7d31.jpg"/></a></span></span></span></span></h2>
+<p><span><span><span>При разработке использован режим запуска «Киоск». В этом режиме пользователь видит непосредственно только область обработки формы, пользователю даже недоступна возможность закрыть программу, что в нашем случае необходимо. Более подробно об этих режимах вы можете <a href="https://infostart.ru/redirect.php?url=aHR0cHM6Ly93b25kZXJsYW5kLnY4LjFjLnJ1L2Jsb2cvbm92eWUtcmV6aGlteS1vc25vdm5vZ28tb2tuYS8/c3BocmFzZV9pZD04NjkwMg==" rel="noopener noreferrer" target="_blank">прочитать здесь</a>.</span></span></span></p>
+<p><span><span><span>Функционал запуска определяется из режима предприятия, по этому заведён отдельный регистр сведений и написан небольшой кусок кода в расширение:</span></span></span></p>
+<pre>
+
+<code class="language-onec8">&amp;После("ПередНачаломРаботыСистемы")
+
+
+
+Процедура прПередНачаломРаботыСистемы(Отказ)
+
+
+
+            //(Н) Котов Дмитрий Вадимович 09.04.2018
+
+
+
+            //Включение режима киоск при необходимости        
+
+
+
+            Если прСервис.РежимКиоска() Тогда         КлиентскоеПриложение.УстановитьРежимОсновногоОкна(РежимОсновногоОкнаКлиентскогоПриложения.Киоск);
+
+
+
+            КонецЕсли;
+
+
+
+            //(К) Котов Дмитрий Вадимович 09.04.2018     
+
+
+
+КонецПроцедуры</code></pre>
+<p><span><span><span>В результате опытной эксплуатации, интерфейс корректировался и подгонялся под сенсорный экран. Был так же добавлен третий бизнес-процесс «Получить путевой лист на завтра». Необходимость нового путевого листа была вызвана тем, чтобы при сдаче текущего, водитель мог получить путевой лист на завтрашней рейс и утром не тратить на это время.</span></span></span></p>
+<p><strong><span><span><span style="color:#1f497d">Главная страница (слайд) </span></span></span></strong></p>
+<div class="scroll"><table>
+<tbody>
+<tr>
+<td><a href="img/1063168/79ec297e47051a59.jpg" rel="noopener noreferrer" target="_blank"><img alt="" loading="lazy" src="img/1063168/79ec297e47051a59.jpg"/></a></td>
+<td>
+<h3><span><span><span>Тут всё просто, три кнопки «размером с кулак».</span></span></span></h3>
+<p><span><span><span>Когда вы подойдёте к сенсорному экрану терминала путевых листов я думаю, у вас не возникнет проблем с выбором действия.</span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table></div>
+<h3> </h3>
+<h3><strong><span><span><span style="color:#1f497d">Получить путевой лист </span></span></span></strong></h3>
+<div class="scroll"><table>
+<tbody>
+<tr>
+<td>
+<p><a href="img/1063168/c765a8694c820659.jpg" rel="noopener noreferrer" target="_blank"><img alt="" loading="lazy" src="img/1063168/c765a8694c820659.jpg"/></a></p>
+</td>
+<td>
+<p><span><span><span>Выбрав пункт «получить на сегодня» или «получить на завтра», откроется список водителей, по которым предварительно в систему были заведены путевые листы с заданиями.</span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="img/1063168/c667bb7121dd5b23.png" rel="noopener" target="_blank"><img alt="" loading="lazy" src="img/1063168/c667bb7121dd5b23.png"/></a> </p>
+<div class="scroll"><table>
+<tbody>
+<tr>
+<td>
+<p><a href="img/1063168/a92b9ad81914c23a.jpg" rel="noopener noreferrer" target="_blank"><img alt="" loading="lazy" src="img/1063168/a92b9ad81914c23a.jpg"/></a></p>
+</td>
+<td>
+<p><span><span><span>Выбрав себя, водитель интуитивно поймёт, что ему нужно  нажать кнопку «Далее». Затем откроется схожий слайд, на котором отражаются доступные путевые листы по водителю.</span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="img/1063168/c667bb7121dd5b23.png" rel="noopener" target="_blank"><img alt="" loading="lazy" src="img/1063168/c667bb7121dd5b23.png"/></a> </p>
+<div class="scroll"><table>
+<tbody>
+<tr>
+<td>
+<p><a href="img/1063168/cecf155067fad96f.jpg" rel="noopener noreferrer" target="_blank"><img alt="" loading="lazy" src="img/1063168/cecf155067fad96f.jpg"/></a></p>
+</td>
+<td>
+<p><span><span><span>Последний слайд бизнес-процесса «Выдача путевого листа на терминала» заканчивается сводной информацией, что именно собирается распечатать водитель.</span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="img/1063168/c667bb7121dd5b23.png" rel="noopener" target="_blank"><img alt="" loading="lazy" src="img/1063168/c667bb7121dd5b23.png"/></a> </p>
+<div class="scroll"><table>
+<tbody>
+<tr>
+<td>
+<p><span><span><span><a href="img/1063168/2ed3d7492c939144.jpg" rel="noopener noreferrer" target="_blank"><img alt="" loading="lazy" src="img/1063168/2ed3d7492c939144.jpg"/></a></span></span></span></p>
+</td>
+<td>
+<p><span><span><span>Стоит отметить, если предыдущий путевой лист в системе не рассчитан, водитель будет об этом уведомлён и по регламенту обязан связаться с диспетчером в рабочее время для уточнения действий. Пример, если мы сразу попытаемся допустим распечатать путевой лист на завтра не закрыв сегодняшний.</span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="img/1063168/c667bb7121dd5b23.png" rel="noopener" target="_blank"><img alt="" loading="lazy" src="img/1063168/c667bb7121dd5b23.png"/></a> </p>
+<div class="scroll"><table>
+<tbody>
+<tr>
+<td>
+<p><span><span><span><a href="img/1063168/b25fa563c831e1b7.jpg" rel="noopener noreferrer" target="_blank"><img alt="" loading="lazy" src="img/1063168/b25fa563c831e1b7.jpg"/></a></span></span></span></p>
+</td>
+<td>
+<p><span><span><span>Далее слайд об успешной печати. На котором завершается бизнес-процесс по выдаче путевого листа.</span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table></div>
+<h3> </h3>
+<h3><strong><span><span><span style="color:#1f497d">Сдать путевой лист</span></span></span></strong></h3>
+<div class="scroll"><table>
+<tbody>
+<tr>
+<td>
+<p><span><span><span><a href="img/1063168/c443703caec9742d.jpg" rel="noopener noreferrer" target="_blank"><img alt="" loading="lazy" src="img/1063168/c443703caec9742d.jpg"/></a></span></span></span></p>
+</td>
+<td>
+<p><span><span><span>Штрихкодирование путевых листов включено именно для использования функционала совместно с терминалом путевых листов. Поэтому первый и единственный способ идентификации путевого листа - это его сканирование. Возможно, стоит добавить ручной ввод, но слишком огромна вероятность человеческого фактора, который повлечёт ряд ошибок в системе, поэтому на текущий момент ручной ввод штрихкода не предусмотрен. </span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="img/1063168/c667bb7121dd5b23.png" rel="noopener" target="_blank"><img alt="" loading="lazy" src="img/1063168/c667bb7121dd5b23.png"/></a> </p>
+<div class="scroll"><table>
+<tbody>
+<tr>
+<td>
+<p><span><span><span><a href="img/1063168/b42b52245f001323.jpg" rel="noopener noreferrer" target="_blank"><img alt="" loading="lazy" src="img/1063168/b42b52245f001323.jpg"/></a></span></span></span></p>
+</td>
+<td>
+<p><span><span><span>По штрихкоду терминал найдёт путевой лист в системе и выведет слайд с вопросом о заправках. Иначе, при сканировании чего-либо другого будет выведен слайд ошибки.</span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="img/1063168/c667bb7121dd5b23.png" rel="noopener" target="_blank"><img alt="" loading="lazy" src="img/1063168/c667bb7121dd5b23.png"/></a> </p>
+<div class="scroll"><table>
+<tbody>
+<tr>
+<td>
+<p><span><span><span><a href="img/1063168/f3970703916565db.jpg" rel="noopener noreferrer" target="_blank"><img alt="" loading="lazy" src="img/1063168/f3970703916565db.jpg"/></a></span></span></span></p>
+</td>
+<td>
+<p><span><span><span>При подтверждении заправки, водителю необходимо ввести сумму заправленного топлива. Почему сумма, потому, что терминал разработан под специфику данного предприятия и имеет максимальное упрощение. Будем иметь в виду, что заправляемся только на одной заправке, у одного поставщика.</span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="img/1063168/c667bb7121dd5b23.png" rel="noopener" target="_blank"><img alt="" loading="lazy" src="img/1063168/c667bb7121dd5b23.png"/></a> </p>
+<div class="scroll"><table>
+<tbody>
+<tr>
+<td>
+<p><span><span><span><a href="img/1063168/7234cd66481776b5.jpg" rel="noopener noreferrer" target="_blank"><img alt="" loading="lazy" src="img/1063168/7234cd66481776b5.jpg"/></a></span></span></span></p>
+</td>
+<td>
+<p><span><span><span>Следующий слайд - корректировка времени прибытия. Естественно подгружается текущая дата сервера, но если водителю необходимо скорректировать минуты или часы он может в несколько кликов, совершенно интуитивно понять, как это сделать. Данный механизм из терминала выкладывал в публикации - <a href="https://infostart.ru/public/888041/" rel="noopener noreferrer" style="color:blue;text-decoration:underline" target="_blank">//infostart.ru/public/888041/</a> где помимо используемого в терминале ещё добавлен алгоритм масштаба. Опять же стоит заметить, что оптимально механизм подходит именно для сенсорных экранов и «особых» пользователей.</span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="img/1063168/c667bb7121dd5b23.png" rel="noopener" target="_blank"><img alt="" loading="lazy" src="img/1063168/c667bb7121dd5b23.png"/></a> </p>
+<div class="scroll"><table>
+<tbody>
+<tr>
+<td>
+<p><span><span><span><a href="img/1063168/4294b0658d68b6cc.jpg" rel="noopener noreferrer" target="_blank"><img alt="" loading="lazy" src="img/1063168/4294b0658d68b6cc.jpg"/></a></span></span></span></p>
+</td>
+<td>
+<p><span><span><span>Завершающий слайд. Самый «смак», после нажатия кнопки «Подтвердить…» в информационной системе «РАРУС:УАТ» начинает происходить магия. Путевой лист заполняется показаниями скорректированными водителем (заправки, дата возвращения), затем происходит интеграция с «Автограф 5» (подгружаются показания:  топлива, пробега и др.) и происходит расчёт с проведением путевого листа.</span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table></div>
+<h3><strong><span><span><span style="color:#1f497d">Корпус</span></span></span></strong></h3>
+<p><span><span><span>Напомню, что некое понимание, как должна выглядеть тумба было - выполненная из материала ЛДПС на заказ. Но так как за данную часть уже отвечал не я, рекомендации были приняты и получилось, что получилось.</span></span></span></p>
+<p style="text-align:center"><span><span><span><a href="img/1063168/3e26dc87d22c2732.jpg" rel="noopener noreferrer" target="_blank"><img alt="" loading="lazy" src="img/1063168/3e26dc87d22c2732.jpg"/></a></span></span></span></p>
+<h2 style="text-align:center"><span><span><span style="color:#1f497d"><span><a href="img/1063168/90eba8147d81b6be.jpg" rel="noopener" target="_blank"><img alt="" loading="lazy" src="img/1063168/90eba8147d81b6be.jpg"/></a> Путевой лист <a href="img/1063168/b0031578a16d7d31.jpg" rel="noopener" target="_blank"><img alt="" loading="lazy" src="img/1063168/b0031578a16d7d31.jpg"/></a></span></span></span></span></h2>
+<p><span><span><span>По требованию бухгалтерии была доработана стандартная форма путевого листа. После принятия к учету показаний из системы спутникового мониторинга, была добавлена колонка «Пробег», куда вписывается пробег выбранного транспортного средства диспетчером. В свою очередь показания одометра теперь несут строго информативный характер, и заполняются водителем. По второй задаче было проставлено огромное количество «---» прочерков. Путевой лист утверждён и используется на предприятии.</span></span></span></p>
+<p style="text-align:center"><span><span><span><a href="img/1063168/6cb68bfe3f8b61cc.jpg" rel="noopener noreferrer" target="_blank"><img alt="" loading="lazy" src="img/1063168/6cb68bfe3f8b61cc.jpg"/></a></span></span></span></p>
+<h2 style="text-align:center"><span><span><span style="color:#1f497d"><span><a href="img/1063168/28d5709565ad9aa2.jpg" rel="noopener" target="_blank"><img alt="" loading="lazy" src="img/1063168/28d5709565ad9aa2.jpg"/></a> Параллельная разработка РАРУС <a href="img/1063168/ff1fee2aa1e1f280.jpg" rel="noopener" target="_blank"><img alt="" loading="lazy" src="img/1063168/ff1fee2aa1e1f280.jpg"/></a></span></span></span></span></h2>
+<p><span><span><span>Стоит отметить, что на текущий момент компанией «РАРУС» разработан свой терминал путевых листов для сенсорных экранов, это большой плюс для конфигурации. Теперь пользователь из коробки может получить готовое решение для автоматизации бизнес-процесса по выдаче и приёму путевых листов.</span></span></span></p>
+<p><span><span><span>На текущий момент до сих пор «РАРУС» не поддерживает интеграцию с «Автограф 5». Далее сухо скриншоты, из которых уже будет ясен обширный функционал терминала от «РАРУС» и что вы можете получить после приобретения данного продукта.</span></span></span></p>
+<p style="text-align:center"><span><span><span><a href="img/1063168/c427701a11a18d3c.jpg" rel="noopener noreferrer" target="_blank"><img alt="" loading="lazy" src="img/1063168/c427701a11a18d3c.jpg"/></a></span></span></span></p>
+<details class="spoiler">
+<summary class="spoiler-title">
+<div class="spoiler-toggle show-icon"> </div>
+
+ Другие скриншоты типового решения "РАРУС:УАТ" - Терминал путевых листов</summary>
+<div class="spoiler-content">
+<div class="scroll"><table>
+<tbody>
+<tr>
+<td>
+<p><a href="img/1063168/2160d9172bc036dc.jpg" rel="noopener noreferrer" target="_blank"><img alt="" loading="lazy" src="img/1063168/2160d9172bc036dc.jpg"/></a></p>
+</td>
+<td>
+<p><a href="img/1063168/9f4de258ce3e63bc.jpg" rel="noopener noreferrer" target="_blank"><img alt="" loading="lazy" src="img/1063168/9f4de258ce3e63bc.jpg"/></a></p>
+</td>
+<td>
+<p><a href="img/1063168/a281291758b6001d.jpg" rel="noopener noreferrer" target="_blank"><img alt="" loading="lazy" src="img/1063168/a281291758b6001d.jpg"/></a></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><a href="img/1063168/6d75cdeeea021a1d.jpg" rel="noopener noreferrer" target="_blank"><img alt="" loading="lazy" src="img/1063168/6d75cdeeea021a1d.jpg"/></a></p>
+</td>
+<td> </td>
+<td> </td>
+</tr>
+</tbody>
+</table></div>
+<p>Ссылка на полный вебинар по работе с типовым терминалом путевых листов  и взаимодействия с системой спутникового мониторинга - <a href="https://infostart.ru/redirect.php?url=aHR0cHM6Ly95b3V0dS5iZS82SzY1NnNPV3JvMA==" rel="noopener noreferrer" target="_blank">https://youtu.be/6K656sOWro0</a></p>
+</div>
+</details>
+<p> </p>
+<h2 style="text-align:center"><span><span><span style="color:#1f497d"><span><a href="img/1063168/90eba8147d81b6be.jpg" rel="noopener" target="_blank"><img alt="" loading="lazy" src="img/1063168/90eba8147d81b6be.jpg"/></a> Резюме <a href="img/1063168/b0031578a16d7d31.jpg" rel="noopener" target="_blank"><img alt="" loading="lazy" src="img/1063168/b0031578a16d7d31.jpg"/></a></span></span></span></span></h2>
+<p><span><span><span><span>Задача, поставленная руководителем предприятия полностью выполнена. Разработано прикладное решение – «Терминал путевых листов». Порог вхождения пользователей стремится к нулю, но для подстраховки дополнительно так же разработана простая инструкция и повешена рядом с терминалом. Вопросов по использованию не возникает.</span></span></span></span></p>
+<p><span><span><span><span>Проект по разработке «Терминала путевых листов» был для меня интересным в первую очередь тем, что можно применить творческие способности. Стараюсь всегда уделять внимание </span></span><span><span>UI</span></span><span><span>-дизайну, что бы у пользователей возникало минимум вопросов как этим пользоваться. Такие задачи как глоток свежего воздуха в обычной рабочей рутине программиста. </span></span></span></span></p>
+<p><span><span><span><span>С момента ввода в промышленную эксплуатацию прошло больше полугода. Данные, получаемые терминалом через интеграцию с системы спутникового мониторинга, устраивают заказчика. Несколько месяцев подряд бухгалтерия стала получать вовремя путевые листы и доверять системе вцелом.</span></span></span></span></p>
+<p><span><span><span><span>На момент разработки планировалось создать несколько таких терминалов расположенных в разных корпусах предприятия, но бюджет порезали и оказалось, что одного хватит. На всё воля экономистов. Но тем не менее на этом развитие проекта не заканчивается. В будущем планируется новая разработка «Терминала путевых листов для погрузчиков». </span></span></span></span></p>
+<h2 style="text-align:center"><span><span><span style="color:#1f497d"><span><a href="img/1063168/90eba8147d81b6be.jpg" rel="noopener" target="_blank"><img alt="" loading="lazy" src="img/1063168/90eba8147d81b6be.jpg"/></a> Будущее <a href="img/1063168/b0031578a16d7d31.jpg" rel="noopener" target="_blank"><img alt="" loading="lazy" src="img/1063168/b0031578a16d7d31.jpg"/></a></span></span></span></span></h2>
+<p><span><span><span>Планируем разработку другой версии терминала для погрузчиков со своим бизнес-процессом и авторизацией через RFID карты. Бизнес-цикл у погрузчиков отличается от водителей седельных тягачей. Главное отличие регулярная заправка на автоматизированной заправочной станции, которая имеет уже развернутый сервер и может формировать выгрузку данных для «РАРУС:УАТ». Терминал для погрузчиков должен быть ещё проще, чем для водителей. Корректировки информации не требуется (всё будет подгружаться из разных систем), требуется только идентификация в системе через RFID и подтверждение действий.</span></span></span></p>
+<p><span><span><span>На текущий момент разработка не начата. По этому, что будет базой для нового терминала - вопрос открытый. Самостоятельная разработка второго варианта терминала или доработка готового решения от компании «РАРУС», покажет более детальный анализ функционала типовой поставки и сложности её доработки. Разработчики компании «РАРУС» очень стеснительные ребята и часто любят прятать блоки кода в защищенные модули, это вызывает трудности.</span></span></span></p>
+<h2 style="text-align:center"><span><span><span style="color:#1f497d"><span><a href="img/1063168/90eba8147d81b6be.jpg" rel="noopener" target="_blank"><img alt="" loading="lazy" src="img/1063168/90eba8147d81b6be.jpg"/></a> Полезные ссылки <a href="img/1063168/b0031578a16d7d31.jpg" rel="noopener" target="_blank"><img alt="" loading="lazy" src="img/1063168/b0031578a16d7d31.jpg"/></a></span></span></span></span></h2>
+<p><span><span><span><a href="https://infostart.ru/redirect.php?url=aHR0cDovL3dpa2kudGstY2hlbC5ydS9pbmRleC5waHAvQXV0b0dSQVBILk5FVF9TZXJ2aWNl" rel="noopener noreferrer" style="color:blue;text-decoration:underline" target="_blank">http://wiki.tk-chel.ru/index.php/AutoGRAPH.NET_Service</a></span></span></span></p>
+<p><span><span><span><a href="https://infostart.ru/redirect.php?url=aHR0cDovL3dpa2kudGstY2hlbC5ydS9pbmRleC5waHAvQUdEYXRhTG9hZGVy" rel="noopener noreferrer" style="color:blue;text-decoration:underline" target="_blank">http://wiki.tk-chel.ru/index.php/AGDataLoader</a> - служба, которая использовалась для интеграции данного терминала путевых листов</span></span></span></p>
+<p><span><span><span><a href="https://infostart.ru/redirect.php?url=aHR0cDovL3dpa2kudGstY2hlbC5ydS9pbmRleC5waHAvQXV0b0dSQVBILk5FVF9TZXJ2aWNlX0dldFRyaXBz" rel="noopener noreferrer" style="color:blue;text-decoration:underline" target="_blank">http://wiki.tk-chel.ru/index.php/AutoGRAPH.NET_Service_GetTrips</a></span></span></span></p>
+<p><span><span><span><a href="https://infostart.ru/redirect.php?url=aHR0cDovL2FnaS50ay1jaGVsLnJ1L2luc3RhbGwvc2VydmljZS8=" rel="noopener noreferrer" style="color:blue;text-decoration:underline" target="_blank">http://agi.tk-chel.ru/install/service/</a></span></span></span></p>
+<p><span><span><span><a href="https://infostart.ru/redirect.php?url=aHR0cDovL3d3dy50ay1uYXYucnUvZmlsZXMvZG93bmxvYWQtZmlsZXM=" rel="noopener noreferrer" style="color:blue;text-decoration:underline" target="_blank">http://www.tk-nav.ru/files/download-files</a></span></span></span></p>
+<p> </p>
+</div></div><footer><a href="https://article.kotov.top/">← Все статьи</a><a href="https://infostart.ru/1c/articles/1063168/" target="_blank" rel="noopener">Оригинал на Инфостарте ↗</a></footer></article></main><dialog><button aria-label="Закрыть">×</button><img alt=""></dialog><script src="home-link.js"></script></html>
